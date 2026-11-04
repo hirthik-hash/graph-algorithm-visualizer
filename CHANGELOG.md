@@ -5,7 +5,14 @@ All notable changes to this project. Format loosely follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+- **v2.0 Day 1 - Kosaraju's Strongly Connected Components.** The two-pass
+  counterpart to Tarjan's (a DFS, then a DFS on the transposed graph), so the
+  two can be compared directly in the comparison table: same components,
+  different route, about 1.9x the events on the classic two-cycles example.
+  Iterative, so a 20,000-node chain can't overflow the call stack.
+  Cross-checked against a brute-force reachability reference and against
+  Tarjan's, each on 60 random directed graphs. 12 new tests (437 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
