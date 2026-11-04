@@ -1,4 +1,4 @@
-﻿# Graph Algorithm Visualizer - v2 plan
+# Graph Algorithm Visualizer - v2 plan
 
 Direction: grow v1.1.0 into a Graph Algorithms Laboratory (learn, compare,
 experiment), then a Routing Lab / network simulator. Work is staged; each
@@ -8,7 +8,8 @@ day ends in a tested, building, committed state.
 
 - v1.1.0 released: Milestones 1-7 complete, 425 tests.
 - v2.0 Day 1 DONE: Kosaraju's SCC, commit 524abbf, 437 tests (44 files).
-- Next: Day 2 (Bidirectional Search).
+- v2.0 Day 2 DONE: Bidirectional Search, 451 tests (45 files).
+- Next: Day 3 (Boruvka's MST).
 
 ## Stages
 
@@ -24,8 +25,8 @@ day ends in a tested, building, committed state.
 ## V2.0 order (by dependency; adjust as needed)
 
 1. Kosaraju's SCC - DONE (pairs with Tarjan's for comparison).
-2. Bidirectional Search - needs start and goal; reuses queue events; may
-   need a "frontiers met" event.
+2. Bidirectional Search - DONE (standard queue events only, no new event type;
+   a "frontiers met" event is a possible later follow-up).
 3. Boruvka's MST - reuses union-find and add_to_mst.
 4. Johnson's - composes Bellman-Ford, Dijkstra and the matrix_update event.
 5. Flow foundation - the graph model has weight but no capacity/flow, so

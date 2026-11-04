@@ -13,6 +13,14 @@ All notable changes to this project. Format loosely follows
   Iterative, so a 20,000-node chain can't overflow the call stack.
   Cross-checked against a brute-force reachability reference and against
   Tarjan's, each on 60 random directed graphs. 12 new tests (437 total).
+- **v2.0 Day 2 - Bidirectional Search.** Two breadth-first searches, one from
+  the start and one from the goal, that meet in the middle and return the path
+  with the fewest edges (edge weights are ignored). On a 1,093-node branching
+  tree it visits 12 nodes where a one-sided BFS visits 1,093. On directed
+  graphs the backward search walks edges in reverse, so its edge events appear
+  swapped. It uses only the standard queue events (no new event type), so the
+  two frontiers share the canvas colors. Checked against plain BFS distances
+  on 120 random graphs. 14 new tests (451 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
