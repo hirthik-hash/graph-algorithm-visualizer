@@ -1,0 +1,55 @@
+﻿# Graph Algorithm Visualizer - v2 plan
+
+Direction: grow v1.1.0 into a Graph Algorithms Laboratory (learn, compare,
+experiment), then a Routing Lab / network simulator. Work is staged; each
+day ends in a tested, building, committed state.
+
+## Status
+
+- v1.1.0 released: Milestones 1-7 complete, 425 tests.
+- v2.0 Day 1 DONE: Kosaraju's SCC, commit 524abbf, 437 tests (44 files).
+- Next: Day 2 (Bidirectional Search).
+
+## Stages
+
+- V2.0 Core Algorithm Expansion: finish the major algorithm families.
+- V2.1 Algorithm Intelligence: searchable grouped algorithm picker, richer
+  comparison, challenge mode, presets, graph generators, benchmarking.
+- V2.2 Routing Lab: routers and links (cost, latency, bandwidth, loss,
+  status), routing tables, link/router failures, dynamic recalculation,
+  packet visualization.
+- V2.3 Network Simulation: traffic, congestion, failures and recovery over
+  time, as experiments.
+
+## V2.0 order (by dependency; adjust as needed)
+
+1. Kosaraju's SCC - DONE (pairs with Tarjan's for comparison).
+2. Bidirectional Search - needs start and goal; reuses queue events; may
+   need a "frontiers met" event.
+3. Boruvka's MST - reuses union-find and add_to_mst.
+4. Johnson's - composes Bellman-Ford, Dijkstra and the matrix_update event.
+5. Flow foundation - the graph model has weight but no capacity/flow, so
+   this is an architecture day before any flow algorithm.
+6. Ford-Fulkerson, Edmonds-Karp, Dinic, then Hopcroft-Karp matching.
+7. Euler path/circuit, graph coloring, PageRank (first iterative numeric
+   algorithm), community detection, TSP / Held-Karp (small graphs only,
+   reuse the scale-warning system).
+
+## Architecture rule
+
+Algorithm -> events -> step engine -> highlights -> explanation ->
+playback -> comparison -> learning / benchmark / routing.
+Algorithms only emit structured events; features consume events. A new
+event type is a compile error until it is wired into explainEvent,
+highlights and the category dropdown (by design).
+
+## Working agreements
+
+- Each day is delivered as small PowerShell here-string chunks, each safe
+  to apply on its own, ending in a check command; final chunk has npm test,
+  npx eslint src, npm run build, the expected test count, and a git commit.
+- README.md and CHANGELOG.md are updated at the end of every day.
+- Keep new files ASCII-only. Never rewrite a file containing non-ASCII
+  characters (for example compare.ts) from a paste; edit it in place with
+  a byte-safe UTF-8 script. Read files into chat with -Encoding UTF8.
+- Do not claim code is verified unless it ran against the real repo.
