@@ -50,6 +50,7 @@ export const BIG_O: Record<string, { time: string; space: string }> = {
   'dfs-topo': { time: 'O(V + E)', space: 'O(V)' },
   'tarjan-scc': { time: 'O(V + E)', space: 'O(V)' },
   'kosaraju-scc': { time: 'O(V + E)', space: 'O(V)' },
+  'bidirectional-search': { time: 'O(V + E) worst case', space: 'O(V)' },
   'bridges-articulation': { time: 'O(V + E)', space: 'O(V)' },
 }
 

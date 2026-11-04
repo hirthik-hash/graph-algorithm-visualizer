@@ -31,4 +31,11 @@ describe('algorithm registry', () => {
     expect(getAlgorithmById('kosaraju-scc')?.category).toBe('connectivity')
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(14)
   })
+
+  it('includes Bidirectional Search (v2 Day 2) as a shortest-path algorithm that needs a start and a goal node', () => {
+    const algorithm = getAlgorithmById('bidirectional-search')
+    expect(algorithm?.category).toBe('shortest-path')
+    expect(algorithm?.requirements).toEqual({ startNode: true, goalNode: true })
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(15)
+  })
 })

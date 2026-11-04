@@ -13,6 +13,7 @@ import type { Algorithm } from '../engine/algorithm'
 import { aStarAlgorithm } from './aStar'
 import { bellmanFordAlgorithm } from './bellmanFord'
 import { bfsAlgorithm } from './bfs'
+import { bidirectionalSearchAlgorithm } from './bidirectionalSearch'
 import { bridgesArticulationAlgorithm } from './bridgesArticulation'
 import { countReachableAlgorithm } from './countReachable'
 import { dfsAlgorithm } from './dfs'
@@ -31,6 +32,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   dijkstraAlgorithm,
   bellmanFordAlgorithm,
   aStarAlgorithm,
+  bidirectionalSearchAlgorithm,
   floydWarshallAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
