@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+﻿import { describe, expect, it } from 'vitest'
 import { ALGORITHM_REGISTRY, getAlgorithmById } from './registry'
 
 describe('algorithm registry', () => {
@@ -25,5 +25,10 @@ describe('algorithm registry', () => {
   it('includes the Milestone 6 connectivity algorithms, so the registry-wide stress and comparison tests cover them', () => {
     expect(getAlgorithmById('tarjan-scc')?.category).toBe('connectivity')
     expect(getAlgorithmById('bridges-articulation')?.category).toBe('connectivity')
+  })
+
+  it("includes Kosaraju's SCC (v2 Day 1), so the registry-wide tests cover it alongside Tarjan's", () => {
+    expect(getAlgorithmById('kosaraju-scc')?.category).toBe('connectivity')
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(14)
   })
 })

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * The algorithm registry (pulled forward to Day 12).
  *
  * Two consumers now need "the list of algorithms" (the playback picker and the
@@ -20,6 +20,7 @@ import { dfsTopoSortAlgorithm } from './dfsTopoSort'
 import { dijkstraAlgorithm } from './dijkstra'
 import { floydWarshallAlgorithm } from './floydWarshall'
 import { kahnsTopoSortAlgorithm } from './kahnsTopoSort'
+import { kosarajuSccAlgorithm } from './kosarajuScc'
 import { kruskalAlgorithm } from './kruskal'
 import { primAlgorithm } from './prim'
 import { tarjanSccAlgorithm } from './tarjanScc'
@@ -37,6 +38,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   dfsTopoSortAlgorithm,
   countReachableAlgorithm,
   tarjanSccAlgorithm,
+  kosarajuSccAlgorithm,
   bridgesArticulationAlgorithm,
 ]
 
