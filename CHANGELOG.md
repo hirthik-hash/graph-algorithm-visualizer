@@ -28,6 +28,16 @@ All notable changes to this project. Format loosely follows
   Kruskal's picks (checked on 120 random graphs, ties included) and matches a
   brute-force minimum on 40 small ones. Standard events only. 13 new tests
   (464 total).
+- **v2.0 Day 4 - Johnson's All-Pairs Shortest Paths.** The sparse-graph
+  counterpart to Floyd-Warshall that still allows negative edges:
+  Bellman-Ford gives every node a potential, edges are reweighted so none is
+  negative, Dijkstra runs from every node, and the reweighting is undone.
+  Gives exactly Floyd-Warshall's distance matrix and the same negative-cycle
+  verdict (checked on 140 random graphs, directed and undirected), agrees
+  with Bellman-Ford from every source, and verifies that the potentials make
+  every reweighted edge non-negative. Each source is shown as one summary
+  step rather than a full Dijkstra replay, and no matrix grid is drawn yet
+  (the matrix is in the finish result). 13 new tests (477 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 

@@ -10,7 +10,8 @@ day ends in a tested, building, committed state.
 - v2.0 Day 1 DONE: Kosaraju's SCC, commit 524abbf, 437 tests (44 files).
 - v2.0 Day 2 DONE: Bidirectional Search, 451 tests (45 files).
 - v2.0 Day 3 DONE: Boruvka's MST, 464 tests (46 files).
-- Next: Day 4 (Johnson's).
+- v2.0 Day 4 DONE: Johnson's, 477 tests (47 files).
+- Next: Day 5 (flow foundation).
 
 ## Stages
 
@@ -29,7 +30,8 @@ day ends in a tested, building, committed state.
 2. Bidirectional Search - DONE (standard queue events only, no new event type;
    a "frontiers met" event is a possible later follow-up).
 3. Boruvka's MST - DONE (reuses union-find and add_to_mst).
-4. Johnson's - composes Bellman-Ford, Dijkstra and the matrix_update event.
+4. Johnson's - DONE (Bellman-Ford potentials, Dijkstra per source; summary
+   events, no matrix grid yet).
 5. Flow foundation - the graph model has weight but no capacity/flow, so
    this is an architecture day before any flow algorithm.
 6. Ford-Fulkerson, Edmonds-Karp, Dinic, then Hopcroft-Karp matching.
