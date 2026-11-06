@@ -45,4 +45,11 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual({ graphType: 'undirected' })
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(16)
   })
+
+  it("includes Johnson's all-pairs algorithm (v2 Day 4) next to Floyd-Warshall, for weighted graphs", () => {
+    const algorithm = getAlgorithmById('johnson')
+    expect(algorithm?.category).toBe('all-pairs')
+    expect(algorithm?.requirements).toEqual({ weighted: true })
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(17)
+  })
 })

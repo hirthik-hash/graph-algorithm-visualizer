@@ -21,6 +21,7 @@ import { dfsAlgorithm } from './dfs'
 import { dfsTopoSortAlgorithm } from './dfsTopoSort'
 import { dijkstraAlgorithm } from './dijkstra'
 import { floydWarshallAlgorithm } from './floydWarshall'
+import { johnsonAlgorithm } from './johnson'
 import { kahnsTopoSortAlgorithm } from './kahnsTopoSort'
 import { kosarajuSccAlgorithm } from './kosarajuScc'
 import { kruskalAlgorithm } from './kruskal'
@@ -35,6 +36,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   aStarAlgorithm,
   bidirectionalSearchAlgorithm,
   floydWarshallAlgorithm,
+  johnsonAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
   boruvkaAlgorithm,
