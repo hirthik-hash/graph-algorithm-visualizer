@@ -14,6 +14,7 @@ import { aStarAlgorithm } from './aStar'
 import { bellmanFordAlgorithm } from './bellmanFord'
 import { bfsAlgorithm } from './bfs'
 import { bidirectionalSearchAlgorithm } from './bidirectionalSearch'
+import { boruvkaAlgorithm } from './boruvka'
 import { bridgesArticulationAlgorithm } from './bridgesArticulation'
 import { countReachableAlgorithm } from './countReachable'
 import { dfsAlgorithm } from './dfs'
@@ -36,6 +37,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   floydWarshallAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
+  boruvkaAlgorithm,
   kahnsTopoSortAlgorithm,
   dfsTopoSortAlgorithm,
   countReachableAlgorithm,

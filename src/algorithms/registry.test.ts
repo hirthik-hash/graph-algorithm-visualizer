@@ -38,4 +38,11 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual({ startNode: true, goalNode: true })
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(15)
   })
+
+  it("includes Boruvka's MST (v2 Day 3) as an undirected spanning-tree algorithm, alongside Prim's and Kruskal's", () => {
+    const algorithm = getAlgorithmById('boruvka')
+    expect(algorithm?.category).toBe('spanning-tree')
+    expect(algorithm?.requirements).toEqual({ graphType: 'undirected' })
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(16)
+  })
 })

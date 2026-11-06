@@ -51,6 +51,7 @@ export const BIG_O: Record<string, { time: string; space: string }> = {
   'tarjan-scc': { time: 'O(V + E)', space: 'O(V)' },
   'kosaraju-scc': { time: 'O(V + E)', space: 'O(V)' },
   'bidirectional-search': { time: 'O(V + E) worst case', space: 'O(V)' },
+  boruvka: { time: 'O(E log V)', space: 'O(V)' },
   'bridges-articulation': { time: 'O(V + E)', space: 'O(V)' },
 }
 
