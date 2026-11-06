@@ -21,6 +21,13 @@ All notable changes to this project. Format loosely follows
   swapped. It uses only the standard queue events (no new event type), so the
   two frontiers share the canvas colors. Checked against plain BFS distances
   on 120 random graphs. 14 new tests (451 total).
+- **v2.0 Day 3 - Boruvka's Minimum Spanning Tree.** The third MST algorithm,
+  alongside Prim's and Kruskal's: every component picks its own cheapest
+  outgoing edge in parallel rounds and the chosen edges are added together,
+  finishing in at most about log2(V) rounds. Picks exactly the edges
+  Kruskal's picks (checked on 120 random graphs, ties included) and matches a
+  brute-force minimum on 40 small ones. Standard events only. 13 new tests
+  (464 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
