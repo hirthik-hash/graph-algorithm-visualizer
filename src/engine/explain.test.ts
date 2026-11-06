@@ -21,6 +21,9 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   scc_found: { type: 'scc_found', nodeIds: ['A', 'B'] },
   bridge_found: { type: 'bridge_found', edgeId: 'e1', source: 'A', target: 'B' },
   articulation_point_found: { type: 'articulation_point_found', nodeId: 'A' },
+  flow_update: { type: 'flow_update', edgeId: 'e1', source: 'A', target: 'B', flow: 3, previousFlow: 0, capacity: 5 },
+  augment_path: { type: 'augment_path', path: ['A', 'B', 'C'], bottleneck: 3, totalFlow: 3 },
+  min_cut_found: { type: 'min_cut_found', sourceSide: ['A', 'B'], cutEdgeIds: ['e1', 'e2'], capacity: 5 },
   finish: { type: 'finish', result: {} },
 }
 
@@ -104,6 +107,28 @@ describe('explainEvent', () => {
     expect(explainEvent(SAMPLES.reject_edge)).toBe('Rejected edge e3 (A — C, weight 5): it would form a cycle.')
     expect(explainEvent({ type: 'add_to_mst', edgeId: 'e1', source: 'A', target: 'B' })).toBe(
       'Added edge e1 (A — B) to the spanning tree.',
+    )
+  })
+
+  it('explains flow pushes, pull-backs, augmenting paths and the minimum cut, with singular and plural wording', () => {
+    expect(explainEvent(SAMPLES.flow_update)).toBe('Sent 3 more units along edge e1 (A to B): flow is now 3 of 5.')
+    expect(explainEvent({ type: 'flow_update', edgeId: 'e1', source: 'A', target: 'B', flow: 3, previousFlow: 2, capacity: 5 })).toBe(
+      'Sent 1 more unit along edge e1 (A to B): flow is now 3 of 5.',
+    )
+    expect(explainEvent({ type: 'flow_update', edgeId: 'e1', source: 'A', target: 'B', flow: 1, previousFlow: 4, capacity: 5 })).toBe(
+      'Pulled back 3 units on edge e1 (A to B), because the path used it in reverse: flow is now 1 of 5.',
+    )
+    expect(explainEvent(SAMPLES.augment_path)).toBe(
+      'Found an augmenting path (A > B > C): it can carry 3 more units, so the total flow is now 3.',
+    )
+    expect(explainEvent({ type: 'augment_path', path: ['A', 'C'], bottleneck: 1, totalFlow: 1 })).toBe(
+      'Found an augmenting path (A > C): it can carry 1 more unit, so the total flow is now 1.',
+    )
+    expect(explainEvent(SAMPLES.min_cut_found)).toBe(
+      'Maximum flow reached: 5. The minimum cut separates { A, B } from the rest and crosses 2 edges.',
+    )
+    expect(explainEvent({ type: 'min_cut_found', sourceSide: ['A'], cutEdgeIds: ['e1'], capacity: 2 })).toBe(
+      'Maximum flow reached: 2. The minimum cut separates { A } from the rest and crosses 1 edge.',
     )
   })
 

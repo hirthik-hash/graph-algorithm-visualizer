@@ -150,6 +150,49 @@ export interface MatrixUpdateEvent {
   changed: [number, number][]
 }
 
+/**
+ * An edge's flow changed (network flow algorithms). flow is the flow on the
+ * edge after the change and previousFlow the flow before it; a LOWER flow
+ * means the augmenting path went through the edge in reverse and pulled flow
+ * back. source/target are the edge as stored. The capacity is the edge's
+ * weight, which flow algorithms treat as its capacity.
+ */
+export interface FlowUpdateEvent {
+  type: 'flow_update'
+  edgeId: string
+  source: string
+  target: string
+  flow: number
+  previousFlow: number
+  capacity: number
+}
+
+/**
+ * An augmenting path from the source to the sink was found and flow was pushed
+ * along it. path lists the node ids in order, bottleneck is the amount pushed
+ * (the smallest spare capacity along the path) and totalFlow is the flow from
+ * source to sink after this push. Its flow_update events follow it.
+ */
+export interface AugmentPathEvent {
+  type: 'augment_path'
+  path: string[]
+  bottleneck: number
+  totalFlow: number
+}
+
+/**
+ * The maximum flow is final, and so is the minimum cut: sourceSide is every
+ * node still reachable from the source in the residual graph, cutEdgeIds are
+ * the edges leading out of that side (all full), and capacity is their total,
+ * which equals the maximum flow.
+ */
+export interface MinCutFoundEvent {
+  type: 'min_cut_found'
+  sourceSide: string[]
+  cutEdgeIds: string[]
+  capacity: number
+}
+
 /** The algorithm is done. `result` carries algorithm-specific outputs (JSON only). */
 export interface FinishEvent {
   type: 'finish'
@@ -170,6 +213,9 @@ export type AlgorithmEvent =
   | SccFoundEvent
   | BridgeFoundEvent
   | ArticulationPointFoundEvent
+  | FlowUpdateEvent
+  | AugmentPathEvent
+  | MinCutFoundEvent
   | FinishEvent
 
 export type AlgorithmEventType = AlgorithmEvent['type']
@@ -194,6 +240,9 @@ const EVENT_TYPE_SET: Record<AlgorithmEventType, true> = {
   scc_found: true,
   bridge_found: true,
   articulation_point_found: true,
+  flow_update: true,
+  augment_path: true,
+  min_cut_found: true,
   finish: true,
 }
 

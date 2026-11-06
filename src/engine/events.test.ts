@@ -27,6 +27,9 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   scc_found: { type: 'scc_found', nodeIds: ['A', 'B'] },
   bridge_found: { type: 'bridge_found', edgeId: 'e1', source: 'A', target: 'B' },
   articulation_point_found: { type: 'articulation_point_found', nodeId: 'A' },
+  flow_update: { type: 'flow_update', edgeId: 'e1', source: 'A', target: 'B', flow: 3, previousFlow: 0, capacity: 5 },
+  augment_path: { type: 'augment_path', path: ['A', 'B', 'C'], bottleneck: 3, totalFlow: 3 },
+  min_cut_found: { type: 'min_cut_found', sourceSide: ['A'], cutEdgeIds: ['e1'], capacity: 5 },
   finish: { type: 'finish', result: { hasCycle: false, order: ['A', 'B'], nested: { ok: true } } },
 }
 
@@ -49,6 +52,9 @@ describe('algorithm events', () => {
         'scc_found',
         'bridge_found',
         'articulation_point_found',
+        'flow_update',
+        'augment_path',
+        'min_cut_found',
         'relax_edge',
         'update_distance',
         'visit_node',

@@ -99,6 +99,28 @@ export function explainEvent(event: AlgorithmEvent, labelOf: (nodeId: string) =>
     case 'articulation_point_found':
       return `${labelOf(event.nodeId)} is an articulation point: removing it would disconnect the graph.`
 
+    case 'flow_update': {
+      const delta = event.flow - event.previousFlow
+      const amount = Math.abs(delta)
+      const units = `${amount} unit${amount === 1 ? '' : 's'}`
+      const edge = `edge ${event.edgeId} (${labelOf(event.source)} to ${labelOf(event.target)})`
+      if (delta > 0) return `Sent ${amount === 1 ? '1 more unit' : `${amount} more units`} along ${edge}: flow is now ${event.flow} of ${event.capacity}.`
+      if (delta < 0) return `Pulled back ${units} on ${edge}, because the path used it in reverse: flow is now ${event.flow} of ${event.capacity}.`
+      return `Left ${edge} at ${event.flow} of ${event.capacity}.`
+    }
+
+    case 'augment_path': {
+      const route = event.path.map(labelOf).join(' > ')
+      const room = event.bottleneck === 1 ? '1 more unit' : `${event.bottleneck} more units`
+      return `Found an augmenting path (${route}): it can carry ${room}, so the total flow is now ${event.totalFlow}.`
+    }
+
+    case 'min_cut_found': {
+      const side = event.sourceSide.map(labelOf).join(', ')
+      const crossed = event.cutEdgeIds.length
+      return `Maximum flow reached: ${event.capacity}. The minimum cut separates { ${side} } from the rest and crosses ${crossed} edge${crossed === 1 ? '' : 's'}.`
+    }
+
     case 'finish':
       return 'Finished.'
 
