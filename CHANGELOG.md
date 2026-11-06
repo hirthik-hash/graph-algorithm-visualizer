@@ -38,6 +38,13 @@ All notable changes to this project. Format loosely follows
   every reweighted edge non-negative. Each source is shown as one summary
   step rather than a full Dijkstra replay, and no matrix grid is drawn yet
   (the matrix is in the finish result). 13 new tests (477 total).
+- **v2.0 Day 5 - Network flow foundation.** The groundwork for the flow
+  algorithms, with no algorithm yet: three new event types (a flow change on
+  an edge, an augmenting path with its bottleneck, and the final minimum
+  cut), plain-English explanations for each, and a new "Network Flow" group
+  in the algorithm picker (hidden until the first flow algorithm exists).
+  Flow algorithms will read an edge's weight as its capacity, so the graph
+  model, save format and sharing links do not change. 1 new test (478 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
