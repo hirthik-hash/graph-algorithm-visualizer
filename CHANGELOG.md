@@ -45,6 +45,17 @@ All notable changes to this project. Format loosely follows
   in the algorithm picker (hidden until the first flow algorithm exists).
   Flow algorithms will read an edge's weight as its capacity, so the graph
   model, save format and sharing links do not change. 1 new test (478 total).
+- **v2.0 Day 6 - Ford-Fulkerson and Edmonds-Karp maximum flow.** The first two
+  flow algorithms, on one shared residual-graph engine: edge weights are
+  capacities, the start node is the source and the goal node is the sink.
+  Each finds augmenting paths (depth-first, then breadth-first, which always
+  takes the fewest edges), pushes the bottleneck along them, pulls flow back
+  along reverse arcs when needed, and ends by reporting the minimum cut.
+  Checked against a brute-force minimum cut on 120 random networks, with flow
+  validity and the max-flow min-cut equality checked on 80 more, and
+  Edmonds-Karp's non-decreasing path lengths confirmed. A search narrates
+  only the arcs that extend it, and a run stops with a clear error after
+  20,000 augmenting paths. 31 new tests (509 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 

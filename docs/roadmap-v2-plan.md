@@ -13,7 +13,8 @@ day ends in a tested, building, committed state.
 - v2.0 Day 4 DONE: Johnson's, 477 tests (47 files).
 - v2.0 Day 5 DONE: flow foundation (events, category, explanations), 478 tests
   (47 files).
-- Next: Day 6 (Ford-Fulkerson and Edmonds-Karp).
+- v2.0 Day 6 DONE: Ford-Fulkerson and Edmonds-Karp, 509 tests (48 files).
+- Next: Day 7 (Dinic's algorithm).
 
 ## Stages
 
@@ -37,7 +38,8 @@ day ends in a tested, building, committed state.
 5. Flow foundation - DONE: edge weight is reused as capacity, plus flow events
    and a flow category. (The graph model had weight but no capacity/flow, so
    this was an architecture day before any flow algorithm.)
-6. Ford-Fulkerson, Edmonds-Karp, Dinic, then Hopcroft-Karp matching.
+6. Ford-Fulkerson and Edmonds-Karp DONE (Day 6); then Dinic, then Hopcroft-Karp
+   matching.
 7. Euler path/circuit, graph coloring, PageRank (first iterative numeric
    algorithm), community detection, TSP / Held-Karp (small graphs only,
    reuse the scale-warning system).
