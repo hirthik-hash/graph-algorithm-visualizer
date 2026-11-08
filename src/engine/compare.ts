@@ -53,6 +53,8 @@ export const BIG_O: Record<string, { time: string; space: string }> = {
   'bidirectional-search': { time: 'O(V + E) worst case', space: 'O(V)' },
   boruvka: { time: 'O(E log V)', space: 'O(V)' },
   johnson: { time: 'O(V E log V)', space: 'O(V^2)' },
+  'ford-fulkerson': { time: 'O(E * max flow)', space: 'O(V + E)' },
+  'edmonds-karp': { time: 'O(V E^2)', space: 'O(V + E)' },
   'bridges-articulation': { time: 'O(V + E)', space: 'O(V)' },
 }
 

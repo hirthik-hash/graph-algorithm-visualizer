@@ -52,4 +52,19 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual({ weighted: true })
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(17)
   })
+
+  it('includes Ford-Fulkerson and Edmonds-Karp (v2 Day 6) in the flow category, needing a source and a sink', () => {
+    for (const id of ['ford-fulkerson', 'edmonds-karp']) {
+      const algorithm = getAlgorithmById(id)
+      expect(algorithm?.category).toBe('flow')
+      expect(algorithm?.requirements).toEqual({
+        graphType: 'directed',
+        weighted: true,
+        nonNegativeWeights: true,
+        startNode: true,
+        goalNode: true,
+      })
+    }
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(19)
+  })
 })
