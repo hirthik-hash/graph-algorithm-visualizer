@@ -45,6 +45,23 @@ day ends in a tested, building, committed state.
    algorithm), community detection, TSP / Held-Karp (small graphs only,
    reuse the scale-warning system).
 
+## Graph builder from a description (planned, V2.1)
+
+Type what you want instead of drawing it: say what kind of graph it is
+(directed or undirected, weighted or not) and give the edges with their
+weights, for example "S -> A 3, A -> T 2, S -> B 2", and the app builds the
+nodes and edges and lays them out. Notes for when it is built:
+- First check what the existing CSV import and the random generator already
+  cover, and reuse their parsing and layout code instead of adding a third path.
+- Parse strictly and report problems line by line (unknown arrow, a missing
+  weight in a weighted graph, a repeated edge id).
+- Build through the existing graph model functions so every invariant still
+  holds, as a single undoable step.
+- Later idea: also accept a plain sentence such as "a directed weighted graph
+  with these edges" by mapping it onto the same fields with simple rules (the
+  project is client-side only, so no external service). The strict format
+  stays the source of truth.
+
 ## Architecture rule
 
 Algorithm -> events -> step engine -> highlights -> explanation ->
