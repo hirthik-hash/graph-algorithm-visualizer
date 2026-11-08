@@ -16,6 +16,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { computeHighlights } from '../engine/highlights'
+import { flowEdgeState, flowLabel } from './flowDisplay'
 import { useGraphStore } from './graphStore'
 import { usePlaybackStore } from './playbackStore'
 import type { GraphEdge, GraphNode } from '../model/graph'
@@ -52,6 +53,7 @@ function WeightLabel({
   x,
   y,
   isEditing,
+  flowText,
   onStartEditing,
   onCommit,
   onCancel,
@@ -60,6 +62,7 @@ function WeightLabel({
   x: number
   y: number
   isEditing: boolean
+  flowText?: string
   onStartEditing: () => void
   onCommit: (value: string) => void
   onCancel: () => void
@@ -118,7 +121,7 @@ function WeightLabel({
     >
       <rect x={x - 16} y={y - 10} width={32} height={20} className="weight-hit-area" />
       <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" className="edge-label">
-        {edge.weight}
+        {flowText ?? edge.weight}
       </text>
     </g>
   )
@@ -185,11 +188,17 @@ export default function GraphCanvas() {
   // never needs to know which algorithm produced the events.
   const engine = usePlaybackStore((s) => s.engine)
   const highlights = useMemo(() => computeHighlights(engine?.eventsSoFar ?? []), [engine])
+  const flowText = (edgeId: string) => flowLabel(highlights.edgeFlows.get(edgeId))
   const edgeClass = (edgeId: string) => {
+    if (highlights.cutEdges.has(edgeId)) return 'edge edge--cut'
     if (highlights.mstEdges.has(edgeId)) return 'edge edge--mst'
     if (highlights.rejectedEdges.has(edgeId)) return 'edge edge--rejected'
     if (highlights.bridgeEdges.has(edgeId)) return 'edge edge--bridge'
-    return edgeId === highlights.examinedEdgeId ? 'edge edge--examined' : 'edge'
+    if (edgeId === highlights.examinedEdgeId || edgeId === highlights.updatedEdgeId) return 'edge edge--examined'
+    const flowState = flowEdgeState(highlights.edgeFlows.get(edgeId))
+    if (flowState === 'saturated') return 'edge edge--saturated'
+    if (flowState === 'flowing') return 'edge edge--flowing'
+    return 'edge'
   }
   const nodeClass = (nodeId: string) => {
     const classes = ['node']
@@ -197,6 +206,7 @@ export default function GraphCanvas() {
     if (nodeId === highlights.waypoint) classes.push('node--waypoint')
     if (highlights.articulationPoints.has(nodeId)) classes.push('node--articulation')
     if (highlights.sccMembers.has(nodeId)) classes.push('node--scc')
+    if (highlights.cutSourceSide.has(nodeId)) classes.push('node--cut-source')
     if (nodeId === highlights.active) classes.push('node--active')
     else if (highlights.visited.has(nodeId)) classes.push('node--visited')
     else if (highlights.frontier.has(nodeId)) classes.push('node--frontier')
@@ -300,6 +310,11 @@ export default function GraphCanvas() {
         </marker>
       </defs>
 
+      {highlights.totalFlow !== null && (
+        <text x={12} y={22} className="node-distance flow-total">
+          {`Flow: ${highlights.totalFlow}`}
+        </text>
+      )}
       {graph.edges.map((edge) => {
         const from = nodeById.get(edge.source)
         const to = nodeById.get(edge.target)
@@ -318,6 +333,7 @@ export default function GraphCanvas() {
                   edge={edge}
                   x={x}
                   y={y - RADIUS - 38}
+                  flowText={flowText(edge.id)}
                   isEditing={editingEdgeId === edge.id}
                   onStartEditing={() => setEditingEdgeId(edge.id)}
                   onCommit={(value) => commitWeightEdit(edge.id, value)}
@@ -344,6 +360,7 @@ export default function GraphCanvas() {
                 edge={edge}
                 x={g.labelX}
                 y={g.labelY}
+                flowText={flowText(edge.id)}
                 isEditing={editingEdgeId === edge.id}
                 onStartEditing={() => setEditingEdgeId(edge.id)}
                 onCommit={(value) => commitWeightEdit(edge.id, value)}

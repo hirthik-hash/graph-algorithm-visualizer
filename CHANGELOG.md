@@ -56,6 +56,14 @@ All notable changes to this project. Format loosely follows
   Edmonds-Karp's non-decreasing path lengths confirmed. A search narrates
   only the arcs that extend it, and a run stops with a clear error after
   20,000 augmenting paths. 31 new tests (509 total).
+- **v2.0 Day 7 - Network flow on the canvas.** A flow run now shows on the graph
+  itself: edges a run has touched read "flow/capacity" instead of the plain
+  weight, edges that carry flow are drawn in blue and full edges in orange,
+  the edge just changed is highlighted, the running total appears in the
+  corner, and at the end the minimum cut is drawn as red dashed edges with its
+  source side outlined. Everything is still derived from the event stream: the
+  highlights now track the latest flow per edge, the total and the cut. 8 new
+  tests (517 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 

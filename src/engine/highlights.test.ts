@@ -129,6 +129,49 @@ describe('computeHighlights', () => {
     expect([...computeHighlights(events.slice(0, 1)).sccMembers].sort()).toEqual(['A', 'B'])
   })
 
+  it('tracks the latest flow and capacity on each edge (network flow), and shows earlier flows again when stepping back', () => {
+    const events: AlgorithmEvent[] = [
+      { type: 'flow_update', edgeId: 'e1', source: 'S', target: 'A', flow: 2, previousFlow: 0, capacity: 3 },
+      { type: 'flow_update', edgeId: 'e2', source: 'A', target: 'T', flow: 2, previousFlow: 0, capacity: 2 },
+      { type: 'flow_update', edgeId: 'e1', source: 'S', target: 'A', flow: 3, previousFlow: 2, capacity: 3 },
+    ]
+    const h = computeHighlights(events)
+    expect(h.edgeFlows.get('e1')).toEqual({ flow: 3, capacity: 3 }) // the later update wins
+    expect(h.edgeFlows.get('e2')).toEqual({ flow: 2, capacity: 2 })
+    expect(h.edgeFlows.has('e9')).toBe(false) // never touched: absent
+    expect(computeHighlights(events.slice(0, 1)).edgeFlows.get('e1')).toEqual({ flow: 2, capacity: 3 })
+    expect(computeHighlights([]).edgeFlows.size).toBe(0)
+  })
+
+  it('reports the total flow from the latest augmenting path, and null before any', () => {
+    const events: AlgorithmEvent[] = [
+      { type: 'augment_path', path: ['S', 'A', 'T'], bottleneck: 2, totalFlow: 2 },
+      { type: 'augment_path', path: ['S', 'B', 'T'], bottleneck: 3, totalFlow: 5 },
+    ]
+    expect(computeHighlights([]).totalFlow).toBeNull()
+    expect(computeHighlights(events.slice(0, 1)).totalFlow).toBe(2)
+    expect(computeHighlights(events).totalFlow).toBe(5)
+  })
+
+  it('reports the updated edge only while the latest event is a flow_update', () => {
+    const update: AlgorithmEvent = { type: 'flow_update', edgeId: 'e4', source: 'A', target: 'B', flow: 1, previousFlow: 0, capacity: 2 }
+    expect(computeHighlights([update]).updatedEdgeId).toBe('e4')
+    expect(computeHighlights([update, { type: 'visit_node', nodeId: 'A' }]).updatedEdgeId).toBeNull()
+    expect(computeHighlights([]).updatedEdgeId).toBeNull()
+  })
+
+  it('collects the minimum cut edges and source side, and drops them when stepping back before it', () => {
+    const events: AlgorithmEvent[] = [
+      { type: 'visit_node', nodeId: 'S' },
+      { type: 'min_cut_found', sourceSide: ['S', 'A'], cutEdgeIds: ['e2', 'e5'], capacity: 4 },
+    ]
+    const h = computeHighlights(events)
+    expect([...h.cutEdges].sort()).toEqual(['e2', 'e5'])
+    expect([...h.cutSourceSide].sort()).toEqual(['A', 'S'])
+    expect(computeHighlights(events.slice(0, 1)).cutEdges.size).toBe(0)
+    expect(computeHighlights([]).cutSourceSide.size).toBe(0)
+  })
+
   it('tracks found bridges and articulation points', () => {
     const events: AlgorithmEvent[] = [
       { type: 'bridge_found', edgeId: 'e1', source: 'A', target: 'B' },

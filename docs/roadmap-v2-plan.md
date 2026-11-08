@@ -14,7 +14,8 @@ day ends in a tested, building, committed state.
 - v2.0 Day 5 DONE: flow foundation (events, category, explanations), 478 tests
   (47 files).
 - v2.0 Day 6 DONE: Ford-Fulkerson and Edmonds-Karp, 509 tests (48 files).
-- Next: Day 7 (Dinic's algorithm).
+- v2.0 Day 7 DONE: network flow shown on the canvas, 517 tests (49 files).
+- Next: Day 8 (Dinic's algorithm).
 
 ## Stages
 

@@ -18,8 +18,19 @@
  *    (scc_found) for that — this is only "has this node's component been found yet".
  *  - bridgeEdges / articulationPoints: edges/nodes found so far to be a bridge /
  *    an articulation point (Milestone 6, bridges & articulation points).
+ *  - edgeFlows / updatedEdgeId / totalFlow: each edge's latest flow and capacity,
+ *    the edge changed by the latest event if that event was a flow_update, and the
+ *    total flow after the latest augmenting path (v2 Day 7, network flow).
+ *  - cutEdges / cutSourceSide: the minimum cut's edges and source-side nodes once
+ *    min_cut_found has happened.
  */
 import type { AlgorithmEvent, MatrixUpdateEvent } from './events'
+
+/** The latest flow on an edge and its capacity, as reported by a flow_update event. */
+export interface EdgeFlow {
+  flow: number
+  capacity: number
+}
 
 export interface Highlights {
   visited: Set<string>
@@ -34,6 +45,11 @@ export interface Highlights {
   sccMembers: Set<string>
   bridgeEdges: Set<string>
   articulationPoints: Set<string>
+  edgeFlows: Map<string, EdgeFlow>
+  updatedEdgeId: string | null
+  totalFlow: number | null
+  cutEdges: Set<string>
+  cutSourceSide: Set<string>
 }
 
 export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highlights {
@@ -45,6 +61,10 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
   const sccMembers = new Set<string>()
   const bridgeEdges = new Set<string>()
   const articulationPoints = new Set<string>()
+  const edgeFlows = new Map<string, EdgeFlow>()
+  const cutEdges = new Set<string>()
+  const cutSourceSide = new Set<string>()
+  let totalFlow: number | null = null
   const activePath: string[] = []
   let matrix: MatrixUpdateEvent | null = null
 
@@ -86,6 +106,16 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
       case 'articulation_point_found':
         articulationPoints.add(event.nodeId)
         break
+      case 'flow_update':
+        edgeFlows.set(event.edgeId, { flow: event.flow, capacity: event.capacity })
+        break
+      case 'augment_path':
+        totalFlow = event.totalFlow
+        break
+      case 'min_cut_found':
+        for (const id of event.cutEdgeIds) cutEdges.add(id)
+        for (const id of event.sourceSide) cutSourceSide.add(id)
+        break
       default:
         break // relax_edge, finish, ... don't change node state
     }
@@ -105,5 +135,10 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
     sccMembers,
     bridgeEdges,
     articulationPoints,
+    edgeFlows,
+    updatedEdgeId: last?.type === 'flow_update' ? last.edgeId : null,
+    totalFlow,
+    cutEdges,
+    cutSourceSide,
   }
 }
