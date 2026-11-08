@@ -797,3 +797,25 @@ select option:disabled {
   stroke: var(--bridge);
   stroke-width: 6;
 }
+
+/* v2 Day 7: network flow display (flow/capacity labels, full edges, the minimum cut). */
+.edge--flowing {
+  stroke: #3b82f6;
+  stroke-width: 3;
+}
+.edge--saturated {
+  stroke: #f97316;
+  stroke-width: 3.5;
+}
+.edge--cut {
+  stroke: #ef4444;
+  stroke-width: 4;
+  stroke-dasharray: 6 4;
+}
+.node--cut-source circle {
+  stroke: #ef4444;
+  stroke-width: 3;
+}
+.flow-total {
+  font-weight: 600;
+}
