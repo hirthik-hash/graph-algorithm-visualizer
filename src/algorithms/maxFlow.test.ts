@@ -1,8 +1,9 @@
-﻿import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { checkRequirements } from '../engine/algorithm'
 import type { AlgorithmEvent } from '../engine/events'
 import { createGraph } from '../model/graph'
 import type { Graph } from '../model/graph'
+import { dinicAlgorithm } from './dinic'
 import { edmondsKarpAlgorithm } from './edmondsKarp'
 import { depthFirstPath, runMaxFlow } from './flowNetwork'
 import { fordFulkersonAlgorithm } from './fordFulkerson'
@@ -155,6 +156,7 @@ describe('Edmonds-Karp: exact events', () => {
 describe.each([
   ['Ford-Fulkerson', fordFulkersonAlgorithm],
   ['Edmonds-Karp', edmondsKarpAlgorithm],
+  ['Dinic', dinicAlgorithm],
 ])('%s: maximum flow', (_name, algorithm) => {
   const run = (g: Graph) => algorithm.run(g, optionsFor(g))
 

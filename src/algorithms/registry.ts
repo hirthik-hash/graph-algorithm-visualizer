@@ -20,6 +20,7 @@ import { countReachableAlgorithm } from './countReachable'
 import { dfsAlgorithm } from './dfs'
 import { dfsTopoSortAlgorithm } from './dfsTopoSort'
 import { dijkstraAlgorithm } from './dijkstra'
+import { dinicAlgorithm } from './dinic'
 import { edmondsKarpAlgorithm } from './edmondsKarp'
 import { floydWarshallAlgorithm } from './floydWarshall'
 import { fordFulkersonAlgorithm } from './fordFulkerson'
@@ -41,6 +42,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   johnsonAlgorithm,
   fordFulkersonAlgorithm,
   edmondsKarpAlgorithm,
+  dinicAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
   boruvkaAlgorithm,

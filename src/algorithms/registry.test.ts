@@ -67,4 +67,11 @@ describe('algorithm registry', () => {
     }
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(19)
   })
+
+  it("includes Dinic's algorithm (v2 Day 8) in the flow category, with the same requirements as the other max-flow algorithms", () => {
+    const algorithm = getAlgorithmById('dinic')
+    expect(algorithm?.category).toBe('flow')
+    expect(algorithm?.requirements).toEqual(getAlgorithmById('edmonds-karp')?.requirements)
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(20)
+  })
 })
