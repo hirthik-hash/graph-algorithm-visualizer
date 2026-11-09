@@ -64,6 +64,15 @@ All notable changes to this project. Format loosely follows
   source side outlined. Everything is still derived from the event stream: the
   highlights now track the latest flow per edge, the total and the cut. 8 new
   tests (517 total).
+- **v2.0 Day 8 - Dinic's maximum flow.** The third flow algorithm, on the same
+  engine. Each phase gives every node a level with a breadth-first search (shown
+  as the node's distance label), then pushes a blocking flow along arcs that go
+  exactly one level deeper, with a current-arc pointer so a dead end is never
+  retried. Phases are bounded by V - 1 whatever the capacities. It finds the
+  same maximum flow as Edmonds-Karp and Ford-Fulkerson and needs far fewer
+  events (about 4,000 on an 80-node complete graph, against 1.9 million for
+  Ford-Fulkerson with large capacities). It also runs through the shared
+  max-flow test suite. 18 new tests (535 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 

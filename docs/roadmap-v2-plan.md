@@ -15,7 +15,8 @@ day ends in a tested, building, committed state.
   (47 files).
 - v2.0 Day 6 DONE: Ford-Fulkerson and Edmonds-Karp, 509 tests (48 files).
 - v2.0 Day 7 DONE: network flow shown on the canvas, 517 tests (49 files).
-- Next: Day 8 (Dinic's algorithm).
+- v2.0 Day 8 DONE: Dinic's algorithm, 535 tests (50 files).
+- Next: Day 9 (Hopcroft-Karp matching).
 
 ## Stages
 
@@ -39,7 +40,7 @@ day ends in a tested, building, committed state.
 5. Flow foundation - DONE: edge weight is reused as capacity, plus flow events
    and a flow category. (The graph model had weight but no capacity/flow, so
    this was an architecture day before any flow algorithm.)
-6. Ford-Fulkerson and Edmonds-Karp DONE (Day 6); then Dinic, then Hopcroft-Karp
+6. Ford-Fulkerson and Edmonds-Karp DONE (Day 6), Dinic DONE (Day 8); then Hopcroft-Karp
    matching.
 7. Euler path/circuit, graph coloring, PageRank (first iterative numeric
    algorithm), community detection, TSP / Held-Karp (small graphs only,
