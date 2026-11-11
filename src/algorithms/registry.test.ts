@@ -74,4 +74,11 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual(getAlgorithmById('edmonds-karp')?.requirements)
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(20)
   })
+
+  it('includes Hopcroft-Karp (v2 Day 9) in its own matching category, for bipartite graphs only', () => {
+    const algorithm = getAlgorithmById('hopcroft-karp')
+    expect(algorithm?.category).toBe('matching')
+    expect(algorithm?.requirements).toEqual({ bipartite: true })
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(21)
+  })
 })

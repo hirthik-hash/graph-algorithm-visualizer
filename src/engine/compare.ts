@@ -56,6 +56,7 @@ export const BIG_O: Record<string, { time: string; space: string }> = {
   'ford-fulkerson': { time: 'O(E * max flow)', space: 'O(V + E)' },
   'edmonds-karp': { time: 'O(V E^2)', space: 'O(V + E)' },
   dinic: { time: 'O(V^2 E)', space: 'O(V + E)' },
+  'hopcroft-karp': { time: 'O(E sqrt(V))', space: 'O(V + E)' },
   'bridges-articulation': { time: 'O(V + E)', space: 'O(V)' },
 }
 

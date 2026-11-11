@@ -24,6 +24,7 @@ import { dinicAlgorithm } from './dinic'
 import { edmondsKarpAlgorithm } from './edmondsKarp'
 import { floydWarshallAlgorithm } from './floydWarshall'
 import { fordFulkersonAlgorithm } from './fordFulkerson'
+import { hopcroftKarpAlgorithm } from './hopcroftKarp'
 import { johnsonAlgorithm } from './johnson'
 import { kahnsTopoSortAlgorithm } from './kahnsTopoSort'
 import { kosarajuSccAlgorithm } from './kosarajuScc'
@@ -43,6 +44,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   fordFulkersonAlgorithm,
   edmondsKarpAlgorithm,
   dinicAlgorithm,
+  hopcroftKarpAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
   boruvkaAlgorithm,

@@ -14,7 +14,7 @@ import { useGraphStore } from './graphStore'
 import { usePlaybackStore } from './playbackStore'
 
 /** Display order and labels for grouping the algorithm picker (Milestone 2). */
-const CATEGORY_ORDER: AlgorithmCategory[] = ['traversal', 'shortest-path', 'all-pairs', 'spanning-tree', 'ordering', 'connectivity', 'flow']
+const CATEGORY_ORDER: AlgorithmCategory[] = ['traversal', 'shortest-path', 'all-pairs', 'spanning-tree', 'ordering', 'connectivity', 'flow', 'matching']
 const CATEGORY_LABEL: Record<AlgorithmCategory, string> = {
   traversal: 'Traversal',
   'shortest-path': 'Shortest Path',
@@ -23,6 +23,7 @@ const CATEGORY_LABEL: Record<AlgorithmCategory, string> = {
   ordering: 'Ordering',
   connectivity: 'Connectivity',
   flow: 'Network Flow',
+  matching: 'Bipartite Matching',
 }
 
 

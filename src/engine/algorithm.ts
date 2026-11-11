@@ -6,6 +6,7 @@
  * deterministic (same input, same events), because the Step Engine, the
  * comparison table and the quiz all re-run algorithms and rely on that.
  */
+import { bipartiteColoring } from '../model/analyzer'
 import type { Graph } from '../model/graph'
 import type { AlgorithmEvent } from './events'
 
@@ -17,6 +18,7 @@ export type AlgorithmCategory =
   | 'ordering'
   | 'connectivity'
   | 'flow'
+  | 'matching'
 
 /** Per-run inputs. A real object (not an encoded string) so A*'s goal node has a proper home. */
 export interface AlgorithmOptions {
@@ -32,6 +34,8 @@ export interface AlgorithmRequirements {
   nonNegativeWeights?: boolean
   startNode?: boolean
   goalNode?: boolean
+  /** true = the graph must be bipartite: its nodes split into two sides with every edge between the sides (direction is ignored). */
+  bipartite?: boolean
 }
 
 export interface Algorithm {
@@ -79,6 +83,10 @@ export function checkRequirements(
         `Requires non-negative edge weights (edge ${negative.id} has weight ${negative.weight}).`,
       )
     }
+  }
+
+  if (req.bipartite && bipartiteColoring(graph) === null) {
+    problems.push('Requires a bipartite graph.')
   }
 
   const hasNode = (id: string) => graph.nodes.some((n) => n.id === id)
