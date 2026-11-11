@@ -73,6 +73,17 @@ All notable changes to this project. Format loosely follows
   events (about 4,000 on an 80-node complete graph, against 1.9 million for
   Ford-Fulkerson with large capacities). It also runs through the shared
   max-flow test suite. 18 new tests (535 total).
+- **v2.0 Day 9 - Hopcroft-Karp bipartite matching.** Pairs up the two sides of a
+  bipartite graph (students and projects, workers and jobs) as fully as
+  possible: a level search over alternating steps, then a depth-first search
+  that flips shortest augmenting paths, in about sqrt(V) phases. The two sides
+  come from the analyzer's 2-colouring, direction and weights are ignored, and
+  the picker greys the algorithm out for a graph that is not bipartite (a new
+  bipartite requirement), under a new "Bipartite Matching" group. A matching is
+  a flow of 0 or 1, so it reuses the flow events: matched edges are drawn as
+  full edges and the corner total counts matched pairs. Checked against a
+  brute-force search on 60 small graphs and against Edmonds-Karp's maximum flow
+  on 40 larger ones. 11 new tests (546 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
