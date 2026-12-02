@@ -208,6 +208,8 @@ export default function GraphCanvas() {
     if (highlights.articulationPoints.has(nodeId)) classes.push('node--articulation')
     if (highlights.sccMembers.has(nodeId)) classes.push('node--scc')
     if (highlights.cutSourceSide.has(nodeId)) classes.push('node--cut-source')
+    const nodeColor = highlights.nodeColors.get(nodeId)
+    if (nodeColor !== undefined) classes.push(`node--color-${(nodeColor - 1) % 10}`)
     if (nodeId === highlights.active) classes.push('node--active')
     else if (highlights.visited.has(nodeId)) classes.push('node--visited')
     else if (highlights.frontier.has(nodeId)) classes.push('node--frontier')
@@ -401,6 +403,11 @@ export default function GraphCanvas() {
           <text x={node.x ?? 0} y={node.y ?? 0} textAnchor="middle" dominantBaseline="central">
             {node.label ?? node.id}
           </text>
+          {highlights.nodeColors.has(node.id) && (
+            <text x={node.x ?? 0} y={(node.y ?? 0) + RADIUS + 15} textAnchor="middle" className="node-distance">
+              {`color ${highlights.nodeColors.get(node.id)}`}
+            </text>
+          )}
           {highlights.distances.has(node.id) && (
             <text x={node.x ?? 0} y={(node.y ?? 0) + RADIUS + 15} textAnchor="middle" className="node-distance">
               {`d=${highlights.distances.get(node.id)}`}

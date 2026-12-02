@@ -210,6 +210,20 @@ export interface TrailEdgeEvent {
   length: number
 }
 
+/**
+ * A node's color changed (graph coloring). color is the node's new color
+ * number (1, 2, 3, ...), or null when its color was taken back off while
+ * backtracking; previousColor is the color it had before (null if it had
+ * none). Colors are just numbers: the canvas maps them to a palette and also
+ * prints the number, so the meaning never depends on the palette.
+ */
+export interface ColorNodeEvent {
+  type: 'color_node'
+  nodeId: string
+  color: number | null
+  previousColor: number | null
+}
+
 /** The algorithm is done. `result` carries algorithm-specific outputs (JSON only). */
 export interface FinishEvent {
   type: 'finish'
@@ -234,6 +248,7 @@ export type AlgorithmEvent =
   | AugmentPathEvent
   | MinCutFoundEvent
   | TrailEdgeEvent
+  | ColorNodeEvent
   | FinishEvent
 
 export type AlgorithmEventType = AlgorithmEvent['type']
@@ -262,6 +277,7 @@ const EVENT_TYPE_SET: Record<AlgorithmEventType, true> = {
   augment_path: true,
   min_cut_found: true,
   trail_edge: true,
+  color_node: true,
   finish: true,
 }
 

@@ -124,6 +124,17 @@ export function explainEvent(event: AlgorithmEvent, labelOf: (nodeId: string) =>
     case 'trail_edge':
       return `Placed edge ${event.edgeId} (${labelOf(event.source)} to ${labelOf(event.target)}) as step ${event.position} of ${event.length} in the trail.`
 
+    case 'color_node': {
+      const node = labelOf(event.nodeId)
+      if (event.color === null) {
+        return event.previousColor === null
+          ? `${node} has no color.`
+          : `Took color ${event.previousColor} back off ${node}: nothing works from here, so the search backs up.`
+      }
+      if (event.previousColor === null) return `Colored ${node} with color ${event.color}.`
+      return `Recolored ${node} from color ${event.previousColor} to color ${event.color}.`
+    }
+
     case 'finish':
       return typeof event.result.reason === 'string' ? `Finished: ${event.result.reason}.` : 'Finished.'
 

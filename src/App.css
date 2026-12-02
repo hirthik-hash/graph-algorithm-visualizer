@@ -829,3 +829,15 @@ select option:disabled {
   font-weight: 700;
   fill: #7c3aed;
 }
+
+/* v2 Day 11: graph coloring palette (color numbers 1-10; later numbers repeat the palette, and the number is always printed too). */
+.node--color-0 circle { fill: #f87171; }
+.node--color-1 circle { fill: #60a5fa; }
+.node--color-2 circle { fill: #4ade80; }
+.node--color-3 circle { fill: #facc15; }
+.node--color-4 circle { fill: #c084fc; }
+.node--color-5 circle { fill: #fb923c; }
+.node--color-6 circle { fill: #2dd4bf; }
+.node--color-7 circle { fill: #f472b6; }
+.node--color-8 circle { fill: #a3e635; }
+.node--color-9 circle { fill: #94a3b8; }

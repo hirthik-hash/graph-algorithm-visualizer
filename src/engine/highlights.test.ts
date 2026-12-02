@@ -185,6 +185,20 @@ describe('computeHighlights', () => {
     expect(computeHighlights([]).trailEdges.size).toBe(0)
   })
 
+  it('tracks the current color of each node, forgets it when the color is taken back off, and drops it when stepping back', () => {
+    const events: AlgorithmEvent[] = [
+      { type: 'color_node', nodeId: 'A', color: 1, previousColor: null },
+      { type: 'color_node', nodeId: 'B', color: 2, previousColor: null },
+      { type: 'color_node', nodeId: 'B', color: 3, previousColor: 2 },
+      { type: 'color_node', nodeId: 'A', color: null, previousColor: 1 },
+    ]
+    const h = computeHighlights(events)
+    expect(h.nodeColors.get('B')).toBe(3) // a recolor replaces the color
+    expect(h.nodeColors.has('A')).toBe(false) // taken back off
+    expect(computeHighlights(events.slice(0, 2)).nodeColors.get('A')).toBe(1)
+    expect(computeHighlights([]).nodeColors.size).toBe(0)
+  })
+
   it('tracks found bridges and articulation points', () => {
     const events: AlgorithmEvent[] = [
       { type: 'bridge_found', edgeId: 'e1', source: 'A', target: 'B' },

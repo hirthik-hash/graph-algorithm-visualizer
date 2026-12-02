@@ -25,6 +25,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   augment_path: { type: 'augment_path', path: ['A', 'B', 'C'], bottleneck: 3, totalFlow: 3 },
   min_cut_found: { type: 'min_cut_found', sourceSide: ['A', 'B'], cutEdgeIds: ['e1', 'e2'], capacity: 5 },
   trail_edge: { type: 'trail_edge', edgeId: 'e2', source: 'B', target: 'C', position: 2, length: 3 },
+  color_node: { type: 'color_node', nodeId: 'B', color: 2, previousColor: null },
   finish: { type: 'finish', result: {} },
 }
 
@@ -145,6 +146,15 @@ describe('explainEvent', () => {
     )
     expect(explainEvent({ type: 'finish', result: { reason: 7 } })).toBe('Finished.') // only a text reason is used
     expect(explainEvent(SAMPLES.finish)).toBe('Finished.')
+  })
+
+  it('explains coloring a node, recoloring it, and taking a color back off while backtracking', () => {
+    expect(explainEvent(SAMPLES.color_node)).toBe('Colored B with color 2.')
+    expect(explainEvent({ type: 'color_node', nodeId: 'B', color: 3, previousColor: 2 })).toBe('Recolored B from color 2 to color 3.')
+    expect(explainEvent({ type: 'color_node', nodeId: 'B', color: null, previousColor: 3 })).toBe(
+      'Took color 3 back off B: nothing works from here, so the search backs up.',
+    )
+    expect(explainEvent({ type: 'color_node', nodeId: 'B', color: null, previousColor: null })).toBe('B has no color.')
   })
 
   it('explains SCC, bridge, and articulation-point events', () => {

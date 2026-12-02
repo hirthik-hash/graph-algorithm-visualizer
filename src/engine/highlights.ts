@@ -25,6 +25,8 @@
  *    min_cut_found has happened.
  *  - trailEdges: each edge placed into a trail so far, with its 1-based position
  *    in the final trail (v2 Day 10, Euler trails).
+ *  - nodeColors: each node's current color number (v2 Day 11, graph coloring); a
+ *    node whose color was taken back off while backtracking is absent again.
  */
 import type { AlgorithmEvent, MatrixUpdateEvent } from './events'
 
@@ -53,6 +55,7 @@ export interface Highlights {
   cutEdges: Set<string>
   cutSourceSide: Set<string>
   trailEdges: Map<string, number>
+  nodeColors: Map<string, number>
 }
 
 export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highlights {
@@ -69,6 +72,7 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
   const cutSourceSide = new Set<string>()
   let totalFlow: number | null = null
   const trailEdges = new Map<string, number>()
+  const nodeColors = new Map<string, number>()
   const activePath: string[] = []
   let matrix: MatrixUpdateEvent | null = null
 
@@ -123,6 +127,10 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
       case 'trail_edge':
         trailEdges.set(event.edgeId, event.position)
         break
+      case 'color_node':
+        if (event.color === null) nodeColors.delete(event.nodeId)
+        else nodeColors.set(event.nodeId, event.color)
+        break
       default:
         break // relax_edge, finish, ... don't change node state
     }
@@ -148,5 +156,6 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
     cutEdges,
     cutSourceSide,
     trailEdges,
+    nodeColors,
   }
 }
