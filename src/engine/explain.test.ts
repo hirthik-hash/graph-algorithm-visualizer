@@ -139,6 +139,14 @@ describe('explainEvent', () => {
     expect(explainEvent(SAMPLES.trail_edge, (id) => labels[id] ?? id)).toBe('Placed edge e2 (Bee to Sea) as step 2 of 3 in the trail.')
   })
 
+  it('explains why a run finished without an answer, when the result carries a text reason', () => {
+    expect(explainEvent({ type: 'finish', result: { reason: 'no Euler trail exists because 4 nodes have an odd number of edges' } })).toBe(
+      'Finished: no Euler trail exists because 4 nodes have an odd number of edges.',
+    )
+    expect(explainEvent({ type: 'finish', result: { reason: 7 } })).toBe('Finished.') // only a text reason is used
+    expect(explainEvent(SAMPLES.finish)).toBe('Finished.')
+  })
+
   it('explains SCC, bridge, and articulation-point events', () => {
     expect(explainEvent(SAMPLES.scc_found)).toBe('Found a strongly connected component: { A, B }.')
     expect(explainEvent({ type: 'scc_found', nodeIds: ['A'] })).toBe('A forms its own strongly connected component.')

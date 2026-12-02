@@ -125,7 +125,7 @@ export function explainEvent(event: AlgorithmEvent, labelOf: (nodeId: string) =>
       return `Placed edge ${event.edgeId} (${labelOf(event.source)} to ${labelOf(event.target)}) as step ${event.position} of ${event.length} in the trail.`
 
     case 'finish':
-      return 'Finished.'
+      return typeof event.result.reason === 'string' ? `Finished: ${event.result.reason}.` : 'Finished.'
 
     default:
       return assertNever(event)

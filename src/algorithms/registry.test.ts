@@ -81,4 +81,11 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual({ bipartite: true })
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(21)
   })
+
+  it("includes Hierholzer's Euler trail (v2 Day 10) in its own Eulerian category, with no requirements on the graph", () => {
+    const algorithm = getAlgorithmById('hierholzer')
+    expect(algorithm?.category).toBe('eulerian')
+    expect(algorithm?.requirements).toEqual({})
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(22)
+  })
 })
