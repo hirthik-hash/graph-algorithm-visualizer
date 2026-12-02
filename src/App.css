@@ -819,3 +819,13 @@ select option:disabled {
 .flow-total {
   font-weight: 600;
 }
+
+/* v2 Day 10: trail display (Euler trails): the edges placed so far and their step numbers. */
+.edge--trail {
+  stroke: #8b5cf6;
+  stroke-width: 3.5;
+}
+.trail-step {
+  font-weight: 700;
+  fill: #7c3aed;
+}

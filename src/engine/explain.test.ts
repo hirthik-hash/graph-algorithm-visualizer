@@ -24,6 +24,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   flow_update: { type: 'flow_update', edgeId: 'e1', source: 'A', target: 'B', flow: 3, previousFlow: 0, capacity: 5 },
   augment_path: { type: 'augment_path', path: ['A', 'B', 'C'], bottleneck: 3, totalFlow: 3 },
   min_cut_found: { type: 'min_cut_found', sourceSide: ['A', 'B'], cutEdgeIds: ['e1', 'e2'], capacity: 5 },
+  trail_edge: { type: 'trail_edge', edgeId: 'e2', source: 'B', target: 'C', position: 2, length: 3 },
   finish: { type: 'finish', result: {} },
 }
 
@@ -130,6 +131,12 @@ describe('explainEvent', () => {
     expect(explainEvent({ type: 'min_cut_found', sourceSide: ['A'], cutEdgeIds: ['e1'], capacity: 2 })).toBe(
       'Maximum flow reached: 2. The minimum cut separates { A } from the rest and crosses 1 edge.',
     )
+  })
+
+  it('explains where an edge falls in the finished trail', () => {
+    expect(explainEvent(SAMPLES.trail_edge)).toBe('Placed edge e2 (B to C) as step 2 of 3 in the trail.')
+    const labels: Record<string, string> = { B: 'Bee', C: 'Sea' }
+    expect(explainEvent(SAMPLES.trail_edge, (id) => labels[id] ?? id)).toBe('Placed edge e2 (Bee to Sea) as step 2 of 3 in the trail.')
   })
 
   it('explains SCC, bridge, and articulation-point events', () => {

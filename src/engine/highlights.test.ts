@@ -172,6 +172,19 @@ describe('computeHighlights', () => {
     expect(computeHighlights([]).cutSourceSide.size).toBe(0)
   })
 
+  it('tracks the position of each edge placed into a trail, and drops them when stepping back', () => {
+    const events: AlgorithmEvent[] = [
+      { type: 'trail_edge', edgeId: 'e3', source: 'C', target: 'A', position: 3, length: 3 },
+      { type: 'trail_edge', edgeId: 'e1', source: 'A', target: 'B', position: 1, length: 3 },
+    ]
+    const h = computeHighlights(events)
+    expect(h.trailEdges.get('e3')).toBe(3) // edges can arrive out of order: the position is the final one
+    expect(h.trailEdges.get('e1')).toBe(1)
+    expect(h.trailEdges.has('e2')).toBe(false)
+    expect(computeHighlights(events.slice(0, 1)).trailEdges.size).toBe(1)
+    expect(computeHighlights([]).trailEdges.size).toBe(0)
+  })
+
   it('tracks found bridges and articulation points', () => {
     const events: AlgorithmEvent[] = [
       { type: 'bridge_found', edgeId: 'e1', source: 'A', target: 'B' },

@@ -193,6 +193,23 @@ export interface MinCutFoundEvent {
   capacity: number
 }
 
+/**
+ * An edge was placed into the trail (or tour) being built, for example an
+ * Euler trail. position is the edge's 1-based place in the FINAL trail and
+ * length is how many edges the final trail has, so edges can be announced in
+ * the order an algorithm finishes them even when that is not the order they
+ * are walked. source/target are in the direction the trail walks the edge,
+ * which may be the reverse of how it is stored.
+ */
+export interface TrailEdgeEvent {
+  type: 'trail_edge'
+  edgeId: string
+  source: string
+  target: string
+  position: number
+  length: number
+}
+
 /** The algorithm is done. `result` carries algorithm-specific outputs (JSON only). */
 export interface FinishEvent {
   type: 'finish'
@@ -216,6 +233,7 @@ export type AlgorithmEvent =
   | FlowUpdateEvent
   | AugmentPathEvent
   | MinCutFoundEvent
+  | TrailEdgeEvent
   | FinishEvent
 
 export type AlgorithmEventType = AlgorithmEvent['type']
@@ -243,6 +261,7 @@ const EVENT_TYPE_SET: Record<AlgorithmEventType, true> = {
   flow_update: true,
   augment_path: true,
   min_cut_found: true,
+  trail_edge: true,
   finish: true,
 }
 

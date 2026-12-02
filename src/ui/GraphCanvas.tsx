@@ -198,6 +198,7 @@ export default function GraphCanvas() {
     const flowState = flowEdgeState(highlights.edgeFlows.get(edgeId))
     if (flowState === 'saturated') return 'edge edge--saturated'
     if (flowState === 'flowing') return 'edge edge--flowing'
+    if (highlights.trailEdges.has(edgeId)) return 'edge edge--trail'
     return 'edge'
   }
   const nodeClass = (nodeId: string) => {
@@ -371,6 +372,25 @@ export default function GraphCanvas() {
         )
       })}
 
+      {graph.edges.map((edge) => {
+        const position = highlights.trailEdges.get(edge.id)
+        const from = nodeById.get(edge.source)
+        const to = nodeById.get(edge.target)
+        if (position === undefined || !from || !to) return null
+        // The step number sits beside the edge, on the opposite side from the weight label.
+        let x = from.x ?? 0
+        let y = (from.y ?? 0) - RADIUS - 52 // above a self-loop
+        if (edge.source !== edge.target) {
+          const g = edgeGeometry(edge, from, to)
+          x = (from.x ?? 0) + (to.x ?? 0) - g.labelX
+          y = (from.y ?? 0) + (to.y ?? 0) - g.labelY
+        }
+        return (
+          <text key={`trail-${edge.id}`} x={x} y={y} textAnchor="middle" dominantBaseline="middle" className="edge-label trail-step">
+            {position}
+          </text>
+        )
+      })}
       {graph.nodes.map((node) => (
         <g
           key={node.id}

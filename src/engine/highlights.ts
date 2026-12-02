@@ -23,6 +23,8 @@
  *    total flow after the latest augmenting path (v2 Day 7, network flow).
  *  - cutEdges / cutSourceSide: the minimum cut's edges and source-side nodes once
  *    min_cut_found has happened.
+ *  - trailEdges: each edge placed into a trail so far, with its 1-based position
+ *    in the final trail (v2 Day 10, Euler trails).
  */
 import type { AlgorithmEvent, MatrixUpdateEvent } from './events'
 
@@ -50,6 +52,7 @@ export interface Highlights {
   totalFlow: number | null
   cutEdges: Set<string>
   cutSourceSide: Set<string>
+  trailEdges: Map<string, number>
 }
 
 export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highlights {
@@ -65,6 +68,7 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
   const cutEdges = new Set<string>()
   const cutSourceSide = new Set<string>()
   let totalFlow: number | null = null
+  const trailEdges = new Map<string, number>()
   const activePath: string[] = []
   let matrix: MatrixUpdateEvent | null = null
 
@@ -116,6 +120,9 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
         for (const id of event.cutEdgeIds) cutEdges.add(id)
         for (const id of event.sourceSide) cutSourceSide.add(id)
         break
+      case 'trail_edge':
+        trailEdges.set(event.edgeId, event.position)
+        break
       default:
         break // relax_edge, finish, ... don't change node state
     }
@@ -140,5 +147,6 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
     totalFlow,
     cutEdges,
     cutSourceSide,
+    trailEdges,
   }
 }

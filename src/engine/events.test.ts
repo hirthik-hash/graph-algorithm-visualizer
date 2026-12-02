@@ -30,6 +30,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   flow_update: { type: 'flow_update', edgeId: 'e1', source: 'A', target: 'B', flow: 3, previousFlow: 0, capacity: 5 },
   augment_path: { type: 'augment_path', path: ['A', 'B', 'C'], bottleneck: 3, totalFlow: 3 },
   min_cut_found: { type: 'min_cut_found', sourceSide: ['A'], cutEdgeIds: ['e1'], capacity: 5 },
+  trail_edge: { type: 'trail_edge', edgeId: 'e2', source: 'B', target: 'C', position: 2, length: 3 },
   finish: { type: 'finish', result: { hasCycle: false, order: ['A', 'B'], nested: { ok: true } } },
 }
 
@@ -55,6 +56,7 @@ describe('algorithm events', () => {
         'flow_update',
         'augment_path',
         'min_cut_found',
+        'trail_edge',
         'relax_edge',
         'update_distance',
         'visit_node',

@@ -121,6 +121,9 @@ export function explainEvent(event: AlgorithmEvent, labelOf: (nodeId: string) =>
       return `Maximum flow reached: ${event.capacity}. The minimum cut separates { ${side} } from the rest and crosses ${crossed} edge${crossed === 1 ? '' : 's'}.`
     }
 
+    case 'trail_edge':
+      return `Placed edge ${event.edgeId} (${labelOf(event.source)} to ${labelOf(event.target)}) as step ${event.position} of ${event.length} in the trail.`
+
     case 'finish':
       return 'Finished.'
 
