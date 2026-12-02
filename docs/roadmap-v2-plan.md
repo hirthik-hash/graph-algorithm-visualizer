@@ -17,7 +17,9 @@ day ends in a tested, building, committed state.
 - v2.0 Day 7 DONE: network flow shown on the canvas, 517 tests (49 files).
 - v2.0 Day 8 DONE: Dinic's algorithm, 535 tests (50 files).
 - v2.0 Day 9 DONE: Hopcroft-Karp bipartite matching, 546 tests (51 files).
-- Next: Day 10 (Euler path and circuit).
+- v2.0 Day 10 DONE: Hierholzer's Euler paths and circuits (with the trail display), 562
+  tests (52 files).
+- Next: Day 11 (graph coloring).
 
 ## Stages
 
@@ -43,7 +45,7 @@ day ends in a tested, building, committed state.
    this was an architecture day before any flow algorithm.)
 6. Ford-Fulkerson and Edmonds-Karp DONE (Day 6), Dinic DONE (Day 8), Hopcroft-Karp
    matching DONE (Day 9).
-7. Euler path/circuit, graph coloring, PageRank (first iterative numeric
+7. Euler path/circuit (DONE, Day 10), graph coloring, PageRank (first iterative numeric
    algorithm), community detection, TSP / Held-Karp (small graphs only,
    reuse the scale-warning system).
 

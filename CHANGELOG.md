@@ -84,6 +84,17 @@ All notable changes to this project. Format loosely follows
   full edges and the corner total counts matched pairs. Checked against a
   brute-force search on 60 small graphs and against Edmonds-Karp's maximum flow
   on 40 larger ones. 11 new tests (546 total).
+- **v2.0 Day 10 - Hierholzer's Euler paths and circuits.** Finds a walk that uses
+  every edge exactly once, on directed and undirected graphs (parallel edges and
+  self-loops included). Whether one exists is decided first by degree counting
+  and connectivity, and when none does the run says why (for example "4 nodes
+  have an odd number of edges"), through a general rule that a finish event
+  carrying a text reason is explained with it. The walk and its splices are
+  narrated, and each edge is announced at its final position in the trail as
+  the walk unwinds (a new trail_edge event); the canvas draws trail edges in
+  violet with their step numbers. A circuit starts at the chosen node, a path
+  at the node the degrees dictate. Checked against a brute-force search over
+  all walks on 160 random multigraphs. 16 new tests (562 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
