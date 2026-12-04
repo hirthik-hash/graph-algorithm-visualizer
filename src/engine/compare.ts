@@ -58,6 +58,8 @@ export const BIG_O: Record<string, { time: string; space: string }> = {
   dinic: { time: 'O(V^2 E)', space: 'O(V + E)' },
   'hopcroft-karp': { time: 'O(E sqrt(V))', space: 'O(V + E)' },
   hierholzer: { time: 'O(V + E)', space: 'O(V + E)' },
+  'greedy-coloring': { time: 'O(V log V + E)', space: 'O(V + E)' },
+  'exact-coloring': { time: 'exponential in V (step-limited)', space: 'O(V + E)' },
   'bridges-articulation': { time: 'O(V + E)', space: 'O(V)' },
 }
 

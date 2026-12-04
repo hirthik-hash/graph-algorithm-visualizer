@@ -22,8 +22,10 @@ import { dfsTopoSortAlgorithm } from './dfsTopoSort'
 import { dijkstraAlgorithm } from './dijkstra'
 import { dinicAlgorithm } from './dinic'
 import { edmondsKarpAlgorithm } from './edmondsKarp'
+import { exactColoringAlgorithm } from './exactColoring'
 import { floydWarshallAlgorithm } from './floydWarshall'
 import { fordFulkersonAlgorithm } from './fordFulkerson'
+import { greedyColoringAlgorithm } from './greedyColoring'
 import { hierholzerAlgorithm } from './hierholzer'
 import { hopcroftKarpAlgorithm } from './hopcroftKarp'
 import { johnsonAlgorithm } from './johnson'
@@ -47,6 +49,8 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   dinicAlgorithm,
   hopcroftKarpAlgorithm,
   hierholzerAlgorithm,
+  greedyColoringAlgorithm,
+  exactColoringAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
   boruvkaAlgorithm,

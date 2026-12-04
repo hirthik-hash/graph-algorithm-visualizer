@@ -88,4 +88,13 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual({})
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(22)
   })
+
+  it('includes greedy and exact graph coloring (v2 Day 11) in the coloring category, with no requirements on the graph', () => {
+    for (const id of ['greedy-coloring', 'exact-coloring']) {
+      const algorithm = getAlgorithmById(id)
+      expect(algorithm?.category).toBe('coloring')
+      expect(algorithm?.requirements).toEqual({})
+    }
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(24)
+  })
 })
