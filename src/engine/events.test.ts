@@ -32,6 +32,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   min_cut_found: { type: 'min_cut_found', sourceSide: ['A'], cutEdgeIds: ['e1'], capacity: 5 },
   trail_edge: { type: 'trail_edge', edgeId: 'e2', source: 'B', target: 'C', position: 2, length: 3 },
   color_node: { type: 'color_node', nodeId: 'B', color: 2, previousColor: null },
+  rank_update: { type: 'rank_update', iteration: 0, nodeIds: ['A', 'B'], ranks: [0.5, 0.5], change: null, settled: false },
   finish: { type: 'finish', result: { hasCycle: false, order: ['A', 'B'], nested: { ok: true } } },
 }
 
@@ -59,6 +60,7 @@ describe('algorithm events', () => {
         'min_cut_found',
         'trail_edge',
         'color_node',
+        'rank_update',
         'relax_edge',
         'update_distance',
         'visit_node',

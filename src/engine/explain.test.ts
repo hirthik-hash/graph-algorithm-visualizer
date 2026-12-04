@@ -26,6 +26,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   min_cut_found: { type: 'min_cut_found', sourceSide: ['A', 'B'], cutEdgeIds: ['e1', 'e2'], capacity: 5 },
   trail_edge: { type: 'trail_edge', edgeId: 'e2', source: 'B', target: 'C', position: 2, length: 3 },
   color_node: { type: 'color_node', nodeId: 'B', color: 2, previousColor: null },
+  rank_update: { type: 'rank_update', iteration: 0, nodeIds: ['A', 'B'], ranks: [0.5, 0.5], change: null, settled: false },
   finish: { type: 'finish', result: {} },
 }
 
@@ -155,6 +156,17 @@ describe('explainEvent', () => {
       'Took color 3 back off B: nothing works from here, so the search backs up.',
     )
     expect(explainEvent({ type: 'color_node', nodeId: 'B', color: null, previousColor: null })).toBe('B has no color.')
+  })
+
+  it('explains PageRank passes: the equal start, each pass with its highest node, and the pass where the scores settle', () => {
+    expect(explainEvent(SAMPLES.rank_update)).toBe('Started every node at the same score, 0.5000.')
+    expect(explainEvent({ type: 'rank_update', iteration: 2, nodeIds: ['A', 'B'], ranks: [0.3, 0.7], change: 0.012, settled: false })).toBe(
+      'Pass 2: the scores moved by 0.012000 in total; the highest is B (0.7000).',
+    )
+    expect(explainEvent({ type: 'rank_update', iteration: 9, nodeIds: ['A', 'B'], ranks: [0.5, 0.5], change: 0.0000004, settled: true })).toBe(
+      'Pass 9: the scores moved by 0.000000 in total; the highest is A (0.5000). The scores have settled, so it stops.',
+    )
+    expect(explainEvent({ type: 'rank_update', iteration: 0, nodeIds: [], ranks: [], change: null, settled: false })).toBe('There are no nodes to score.')
   })
 
   it('explains SCC, bridge, and articulation-point events', () => {

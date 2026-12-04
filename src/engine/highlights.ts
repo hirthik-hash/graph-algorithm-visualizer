@@ -27,6 +27,8 @@
  *    in the final trail (v2 Day 10, Euler trails).
  *  - nodeColors: each node's current color number (v2 Day 11, graph coloring); a
  *    node whose color was taken back off while backtracking is absent again.
+ *  - nodeRanks / rankIteration: every node's latest score and the pass it came from
+ *    (v2 Day 12, PageRank).
  */
 import type { AlgorithmEvent, MatrixUpdateEvent } from './events'
 
@@ -56,6 +58,8 @@ export interface Highlights {
   cutSourceSide: Set<string>
   trailEdges: Map<string, number>
   nodeColors: Map<string, number>
+  nodeRanks: Map<string, number>
+  rankIteration: number | null
 }
 
 export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highlights {
@@ -73,6 +77,8 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
   let totalFlow: number | null = null
   const trailEdges = new Map<string, number>()
   const nodeColors = new Map<string, number>()
+  const nodeRanks = new Map<string, number>()
+  let rankIteration: number | null = null
   const activePath: string[] = []
   let matrix: MatrixUpdateEvent | null = null
 
@@ -131,6 +137,11 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
         if (event.color === null) nodeColors.delete(event.nodeId)
         else nodeColors.set(event.nodeId, event.color)
         break
+      case 'rank_update':
+        nodeRanks.clear()
+        event.nodeIds.forEach((id, i) => nodeRanks.set(id, event.ranks[i]))
+        rankIteration = event.iteration
+        break
       default:
         break // relax_edge, finish, ... don't change node state
     }
@@ -157,5 +168,7 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
     cutSourceSide,
     trailEdges,
     nodeColors,
+    nodeRanks,
+    rankIteration,
   }
 }

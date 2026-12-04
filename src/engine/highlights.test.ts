@@ -199,6 +199,20 @@ describe('computeHighlights', () => {
     expect(computeHighlights([]).nodeColors.size).toBe(0)
   })
 
+  it('tracks the latest PageRank scores and pass, and shows earlier passes again when stepping back', () => {
+    const events: AlgorithmEvent[] = [
+      { type: 'rank_update', iteration: 0, nodeIds: ['A', 'B'], ranks: [0.5, 0.5], change: null, settled: false },
+      { type: 'rank_update', iteration: 1, nodeIds: ['A', 'B'], ranks: [0.3, 0.7], change: 0.4, settled: false },
+    ]
+    const h = computeHighlights(events)
+    expect(h.nodeRanks.get('B')).toBe(0.7)
+    expect(h.rankIteration).toBe(1)
+    expect(computeHighlights(events.slice(0, 1)).nodeRanks.get('A')).toBe(0.5)
+    const empty = computeHighlights([])
+    expect(empty.nodeRanks.size).toBe(0)
+    expect(empty.rankIteration).toBeNull()
+  })
+
   it('tracks found bridges and articulation points', () => {
     const events: AlgorithmEvent[] = [
       { type: 'bridge_found', edgeId: 'e1', source: 'A', target: 'B' },

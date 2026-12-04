@@ -135,6 +135,17 @@ export function explainEvent(event: AlgorithmEvent, labelOf: (nodeId: string) =>
       return `Recolored ${node} from color ${event.previousColor} to color ${event.color}.`
     }
 
+    case 'rank_update': {
+      if (event.ranks.length === 0) return 'There are no nodes to score.'
+      if (event.change === null) return `Started every node at the same score, ${event.ranks[0].toFixed(4)}.`
+      let top = 0
+      event.ranks.forEach((rank, i) => {
+        if (rank > event.ranks[top]) top = i
+      })
+      const settled = event.settled ? ' The scores have settled, so it stops.' : ''
+      return `Pass ${event.iteration}: the scores moved by ${event.change.toFixed(6)} in total; the highest is ${labelOf(event.nodeIds[top])} (${event.ranks[top].toFixed(4)}).${settled}`
+    }
+
     case 'finish':
       return typeof event.result.reason === 'string' ? `Finished: ${event.result.reason}.` : 'Finished.'
 

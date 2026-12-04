@@ -224,6 +224,24 @@ export interface ColorNodeEvent {
   previousColor: number | null
 }
 
+/**
+ * One pass of an iterative scoring algorithm such as PageRank. iteration 0 is
+ * the starting guess (every node equal) and 1, 2, ... are the passes after it.
+ * nodeIds and ranks line up (ranks[i] belongs to nodeIds[i]) and the scores add
+ * up to 1. change is how much the scores moved in this pass (the sum of the
+ * absolute differences from the pass before), or null for the starting guess;
+ * settled is true on the pass whose change fell below the stopping tolerance,
+ * the last one.
+ */
+export interface RankUpdateEvent {
+  type: 'rank_update'
+  iteration: number
+  nodeIds: string[]
+  ranks: number[]
+  change: number | null
+  settled: boolean
+}
+
 /** The algorithm is done. `result` carries algorithm-specific outputs (JSON only). */
 export interface FinishEvent {
   type: 'finish'
@@ -249,6 +267,7 @@ export type AlgorithmEvent =
   | MinCutFoundEvent
   | TrailEdgeEvent
   | ColorNodeEvent
+  | RankUpdateEvent
   | FinishEvent
 
 export type AlgorithmEventType = AlgorithmEvent['type']
@@ -278,6 +297,7 @@ const EVENT_TYPE_SET: Record<AlgorithmEventType, true> = {
   min_cut_found: true,
   trail_edge: true,
   color_node: true,
+  rank_update: true,
   finish: true,
 }
 

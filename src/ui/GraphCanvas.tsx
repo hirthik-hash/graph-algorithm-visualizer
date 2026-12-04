@@ -17,6 +17,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { computeHighlights } from '../engine/highlights'
 import { flowEdgeState, flowLabel } from './flowDisplay'
+import { rankFill, rankLabel } from './rankDisplay'
 import { useGraphStore } from './graphStore'
 import { usePlaybackStore } from './playbackStore'
 import type { GraphEdge, GraphNode } from '../model/graph'
@@ -189,6 +190,11 @@ export default function GraphCanvas() {
   const engine = usePlaybackStore((s) => s.engine)
   const highlights = useMemo(() => computeHighlights(engine?.eventsSoFar ?? []), [engine])
   const flowText = (edgeId: string) => flowLabel(highlights.edgeFlows.get(edgeId))
+  const maxRank = Math.max(0, ...highlights.nodeRanks.values())
+  const rankStyle = (nodeId: string) => {
+    const fill = rankFill(highlights.nodeRanks.get(nodeId), maxRank)
+    return fill === undefined ? undefined : { fill }
+  }
   const edgeClass = (edgeId: string) => {
     if (highlights.cutEdges.has(edgeId)) return 'edge edge--cut'
     if (highlights.mstEdges.has(edgeId)) return 'edge edge--mst'
@@ -399,10 +405,15 @@ export default function GraphCanvas() {
           className={nodeClass(node.id)}
           onPointerDown={(e) => onNodePointerDown(e, node.id)}
         >
-          <circle cx={node.x ?? 0} cy={node.y ?? 0} r={RADIUS} />
+          <circle cx={node.x ?? 0} cy={node.y ?? 0} r={RADIUS} style={rankStyle(node.id)} />
           <text x={node.x ?? 0} y={node.y ?? 0} textAnchor="middle" dominantBaseline="central">
             {node.label ?? node.id}
           </text>
+          {highlights.nodeRanks.has(node.id) && (
+            <text x={node.x ?? 0} y={(node.y ?? 0) + RADIUS + 15} textAnchor="middle" className="node-distance">
+              {`rank ${rankLabel(highlights.nodeRanks.get(node.id))}`}
+            </text>
+          )}
           {highlights.nodeColors.has(node.id) && (
             <text x={node.x ?? 0} y={(node.y ?? 0) + RADIUS + 15} textAnchor="middle" className="node-distance">
               {`color ${highlights.nodeColors.get(node.id)}`}
