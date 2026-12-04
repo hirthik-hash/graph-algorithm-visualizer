@@ -95,6 +95,18 @@ All notable changes to this project. Format loosely follows
   violet with their step numbers. A circuit starts at the chosen node, a path
   at the node the degrees dictate. Checked against a brute-force search over
   all walks on 160 random multigraphs. 16 new tests (562 total).
+- **v2.0 Day 11 - Graph coloring.** Two ways to give adjacent nodes different
+  colors: greedy (Welsh-Powell: most connected first, smallest free color, at
+  most max-degree + 1 colors but not always optimal) and an exact DSATUR
+  backtracking search that finds the chromatic number for small graphs. The
+  exact search stops early at a clique lower bound, and at a step limit on large
+  hard graphs, where it says so and still returns a valid coloring. Nodes are
+  filled from a 10-color palette and print their color number, and backtracking
+  shows colors being taken back off (a new color_node event carries the
+  display). Direction and weights are ignored, and a self-loop is reported as
+  impossible. The exact results are checked against brute force on 60 random
+  graphs, Petersen (3 colors) and the triangle-free Groetzsch graph (4 colors).
+  23 new tests (585 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
