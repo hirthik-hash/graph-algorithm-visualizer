@@ -32,6 +32,7 @@ import { johnsonAlgorithm } from './johnson'
 import { kahnsTopoSortAlgorithm } from './kahnsTopoSort'
 import { kosarajuSccAlgorithm } from './kosarajuScc'
 import { kruskalAlgorithm } from './kruskal'
+import { pageRankAlgorithm } from './pageRank'
 import { primAlgorithm } from './prim'
 import { tarjanSccAlgorithm } from './tarjanScc'
 
@@ -51,6 +52,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   hierholzerAlgorithm,
   greedyColoringAlgorithm,
   exactColoringAlgorithm,
+  pageRankAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
   boruvkaAlgorithm,

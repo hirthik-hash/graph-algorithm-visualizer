@@ -97,4 +97,11 @@ describe('algorithm registry', () => {
     }
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(24)
   })
+
+  it('includes PageRank (v2 Day 12) in its own ranking category, with no requirements on the graph', () => {
+    const algorithm = getAlgorithmById('pagerank')
+    expect(algorithm?.category).toBe('ranking')
+    expect(algorithm?.requirements).toEqual({})
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(25)
+  })
 })

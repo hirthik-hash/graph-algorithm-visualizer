@@ -23,12 +23,30 @@ export function estimateFloydWarshallCells(nodeCount: number): number {
 }
 
 /**
+ * Beyond this many nodes the exact coloring search can run into its step limit.
+ * Measured on random graphs (12 per size and density): it proved its answer in
+ * every trial up to 40 nodes, but at 60 nodes only 1 of 12 half-dense graphs.
+ */
+const EXACT_COLORING_WARNING_THRESHOLD = 40
+
+/** A heads-up before Exact Coloring runs on a graph big enough that its search may not finish proving the answer. */
+function exactColoringScaleWarning(graph: Graph): string | null {
+  const n = graph.nodes.length
+  if (n <= EXACT_COLORING_WARNING_THRESHOLD) return null
+  return (
+    'Exact coloring searches for the fewest possible colors, and that search grows exponentially with graph size. ' +
+    `At ${n} nodes it may reach its limit of about 20,000 color attempts and then report a valid coloring that is not proven to be the fewest.`
+  )
+}
+
+/**
  * A human-readable warning if `algorithm` could be genuinely heavy on
- * `graph`, or null if there's nothing worth flagging. Only Floyd-Warshall has
+ * `graph`, or null if there's nothing worth flagging. Exact coloring warns about run time (see exactColoringScaleWarning); Floyd-Warshall has
  * a rule today — it's the one algorithm in this project whose memory use
  * grows as the CUBE of the node count (see docs/audit-v1.md).
  */
 export function algorithmScaleWarning(graph: Graph, algorithm: Algorithm): string | null {
+  if (algorithm.id === 'exact-coloring') return exactColoringScaleWarning(graph)
   if (algorithm.id !== 'floyd-warshall') return null
   const n = graph.nodes.length
   if (n <= FLOYD_WARSHALL_WARNING_THRESHOLD) return null
