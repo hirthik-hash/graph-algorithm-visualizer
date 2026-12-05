@@ -107,6 +107,17 @@ All notable changes to this project. Format loosely follows
   impossible. The exact results are checked against brute force on 60 random
   graphs, Petersen (3 colors) and the triangle-free Groetzsch graph (4 colors).
   23 new tests (585 total).
+- **v2.0 Day 12 - PageRank.** Scores every node by the attention that flows to it,
+  repeating one pass until the scores stop changing (damping 0.85; a node with
+  no outgoing links spreads its score evenly; the scores add up to 1). Every
+  pass is an event (a new rank_update event), and the canvas shades nodes from
+  pale to strong blue as their score rises and prints the score underneath.
+  Undirected edges link both ways, parallel edges count separately and weights
+  are ignored. Checked against a direct solution of the PageRank equations on 60
+  random multigraphs, a hand-derived value, and the property that each pass
+  shrinks the change by at least the damping factor. Exact coloring also gets a
+  scale warning above 40 nodes, where its search can reach its step limit.
+  21 new tests (606 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 

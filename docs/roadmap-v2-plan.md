@@ -20,7 +20,9 @@ day ends in a tested, building, committed state.
 - v2.0 Day 10 DONE: Hierholzer's Euler paths and circuits (with the trail display), 562
   tests (52 files).
 - v2.0 Day 11 DONE: graph coloring (greedy and exact), 585 tests (54 files).
-- Next: Day 12 (PageRank).
+- v2.0 Day 12 DONE: PageRank (with the rank display and an exact-coloring scale warning),
+  606 tests (57 files).
+- Next: Day 13 (community detection).
 
 ## Stages
 
@@ -46,7 +48,7 @@ day ends in a tested, building, committed state.
    this was an architecture day before any flow algorithm.)
 6. Ford-Fulkerson and Edmonds-Karp DONE (Day 6), Dinic DONE (Day 8), Hopcroft-Karp
    matching DONE (Day 9).
-7. Euler path/circuit (DONE, Day 10), graph coloring (DONE, Day 11), PageRank (first iterative numeric
+7. Euler path/circuit (DONE, Day 10), graph coloring (DONE, Day 11), PageRank (DONE, Day 12; first iterative numeric
    algorithm), community detection, TSP / Held-Karp (small graphs only,
    reuse the scale-warning system).
 
