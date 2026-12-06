@@ -29,6 +29,8 @@
  *    node whose color was taken back off while backtracking is absent again.
  *  - nodeRanks / rankIteration: every node's latest score and the pass it came from
  *    (v2 Day 12, PageRank).
+ *  - nodeCommunities: the community each node is currently in (v2 Day 13, community
+ *    detection).
  */
 import type { AlgorithmEvent, MatrixUpdateEvent } from './events'
 
@@ -60,6 +62,7 @@ export interface Highlights {
   nodeColors: Map<string, number>
   nodeRanks: Map<string, number>
   rankIteration: number | null
+  nodeCommunities: Map<string, number>
 }
 
 export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highlights {
@@ -79,6 +82,7 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
   const nodeColors = new Map<string, number>()
   const nodeRanks = new Map<string, number>()
   let rankIteration: number | null = null
+  const nodeCommunities = new Map<string, number>()
   const activePath: string[] = []
   let matrix: MatrixUpdateEvent | null = null
 
@@ -142,6 +146,9 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
         event.nodeIds.forEach((id, i) => nodeRanks.set(id, event.ranks[i]))
         rankIteration = event.iteration
         break
+      case 'assign_community':
+        nodeCommunities.set(event.nodeId, event.community)
+        break
       default:
         break // relax_edge, finish, ... don't change node state
     }
@@ -170,5 +177,6 @@ export function computeHighlights(eventsSoFar: readonly AlgorithmEvent[]): Highl
     nodeColors,
     nodeRanks,
     rankIteration,
+    nodeCommunities,
   }
 }

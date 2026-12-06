@@ -146,6 +146,12 @@ export function explainEvent(event: AlgorithmEvent, labelOf: (nodeId: string) =>
       return `Pass ${event.iteration}: the scores moved by ${event.change.toFixed(6)} in total; the highest is ${labelOf(event.nodeIds[top])} (${event.ranks[top].toFixed(4)}).${settled}`
     }
 
+    case 'assign_community': {
+      const node = labelOf(event.nodeId)
+      if (event.previousCommunity === null) return `Put ${node} in community ${event.community}.`
+      return `Moved ${node} from community ${event.previousCommunity} to community ${event.community}.`
+    }
+
     case 'finish':
       return typeof event.result.reason === 'string' ? `Finished: ${event.result.reason}.` : 'Finished.'
 

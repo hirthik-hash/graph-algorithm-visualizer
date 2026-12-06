@@ -213,6 +213,19 @@ describe('computeHighlights', () => {
     expect(empty.rankIteration).toBeNull()
   })
 
+  it('tracks which community each node is in (the latest move wins), and forgets later moves when stepping back', () => {
+    const events: AlgorithmEvent[] = [
+      { type: 'assign_community', nodeId: 'A', community: 1, previousCommunity: null },
+      { type: 'assign_community', nodeId: 'B', community: 2, previousCommunity: null },
+      { type: 'assign_community', nodeId: 'A', community: 2, previousCommunity: 1 },
+    ]
+    const h = computeHighlights(events)
+    expect(h.nodeCommunities.get('A')).toBe(2)
+    expect(h.nodeCommunities.get('B')).toBe(2)
+    expect(computeHighlights(events.slice(0, 2)).nodeCommunities.get('A')).toBe(1)
+    expect(computeHighlights([]).nodeCommunities.size).toBe(0)
+  })
+
   it('tracks found bridges and articulation points', () => {
     const events: AlgorithmEvent[] = [
       { type: 'bridge_found', edgeId: 'e1', source: 'A', target: 'B' },

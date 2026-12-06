@@ -27,6 +27,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   trail_edge: { type: 'trail_edge', edgeId: 'e2', source: 'B', target: 'C', position: 2, length: 3 },
   color_node: { type: 'color_node', nodeId: 'B', color: 2, previousColor: null },
   rank_update: { type: 'rank_update', iteration: 0, nodeIds: ['A', 'B'], ranks: [0.5, 0.5], change: null, settled: false },
+  assign_community: { type: 'assign_community', nodeId: 'B', community: 2, previousCommunity: null },
   finish: { type: 'finish', result: {} },
 }
 
@@ -167,6 +168,13 @@ describe('explainEvent', () => {
       'Pass 9: the scores moved by 0.000000 in total; the highest is A (0.5000). The scores have settled, so it stops.',
     )
     expect(explainEvent({ type: 'rank_update', iteration: 0, nodeIds: [], ranks: [], change: null, settled: false })).toBe('There are no nodes to score.')
+  })
+
+  it('explains placing a node in a community and moving it to another one', () => {
+    expect(explainEvent(SAMPLES.assign_community)).toBe('Put B in community 2.')
+    expect(explainEvent({ type: 'assign_community', nodeId: 'B', community: 3, previousCommunity: 2 })).toBe('Moved B from community 2 to community 3.')
+    const labels: Record<string, string> = { B: 'Bee' }
+    expect(explainEvent(SAMPLES.assign_community, (id) => labels[id] ?? id)).toBe('Put Bee in community 2.')
   })
 
   it('explains SCC, bridge, and articulation-point events', () => {

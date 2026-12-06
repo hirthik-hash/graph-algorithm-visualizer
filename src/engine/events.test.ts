@@ -33,6 +33,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   trail_edge: { type: 'trail_edge', edgeId: 'e2', source: 'B', target: 'C', position: 2, length: 3 },
   color_node: { type: 'color_node', nodeId: 'B', color: 2, previousColor: null },
   rank_update: { type: 'rank_update', iteration: 0, nodeIds: ['A', 'B'], ranks: [0.5, 0.5], change: null, settled: false },
+  assign_community: { type: 'assign_community', nodeId: 'B', community: 2, previousCommunity: null },
   finish: { type: 'finish', result: { hasCycle: false, order: ['A', 'B'], nested: { ok: true } } },
 }
 
@@ -61,6 +62,7 @@ describe('algorithm events', () => {
         'trail_edge',
         'color_node',
         'rank_update',
+        'assign_community',
         'relax_edge',
         'update_distance',
         'visit_node',

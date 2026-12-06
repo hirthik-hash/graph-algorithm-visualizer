@@ -14,7 +14,7 @@ import { useGraphStore } from './graphStore'
 import { usePlaybackStore } from './playbackStore'
 
 /** Display order and labels for grouping the algorithm picker (Milestone 2). */
-const CATEGORY_ORDER: AlgorithmCategory[] = ['traversal', 'shortest-path', 'all-pairs', 'spanning-tree', 'ordering', 'connectivity', 'flow', 'matching', 'eulerian', 'coloring', 'ranking']
+const CATEGORY_ORDER: AlgorithmCategory[] = ['traversal', 'shortest-path', 'all-pairs', 'spanning-tree', 'ordering', 'connectivity', 'flow', 'matching', 'eulerian', 'coloring', 'ranking', 'community']
 const CATEGORY_LABEL: Record<AlgorithmCategory, string> = {
   traversal: 'Traversal',
   'shortest-path': 'Shortest Path',
@@ -27,6 +27,7 @@ const CATEGORY_LABEL: Record<AlgorithmCategory, string> = {
   eulerian: 'Eulerian Trails',
   coloring: 'Graph Coloring',
   ranking: 'Ranking',
+  community: 'Community Detection',
 }
 
 

@@ -242,6 +242,20 @@ export interface RankUpdateEvent {
   settled: boolean
 }
 
+/**
+ * A node was placed in a community (community detection), or moved to another
+ * one. community is the community's number (1, 2, 3, ...); previousCommunity is
+ * the one the node was in before (null the first time it is placed). The canvas
+ * colors communities from the same palette as graph coloring and always prints
+ * the number too, so the meaning never depends on the colors.
+ */
+export interface AssignCommunityEvent {
+  type: 'assign_community'
+  nodeId: string
+  community: number
+  previousCommunity: number | null
+}
+
 /** The algorithm is done. `result` carries algorithm-specific outputs (JSON only). */
 export interface FinishEvent {
   type: 'finish'
@@ -268,6 +282,7 @@ export type AlgorithmEvent =
   | TrailEdgeEvent
   | ColorNodeEvent
   | RankUpdateEvent
+  | AssignCommunityEvent
   | FinishEvent
 
 export type AlgorithmEventType = AlgorithmEvent['type']
@@ -298,6 +313,7 @@ const EVENT_TYPE_SET: Record<AlgorithmEventType, true> = {
   trail_edge: true,
   color_node: true,
   rank_update: true,
+  assign_community: true,
   finish: true,
 }
 
