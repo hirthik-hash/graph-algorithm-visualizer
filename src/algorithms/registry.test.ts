@@ -104,4 +104,11 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual({})
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(25)
   })
+
+  it('includes Label Propagation (v2 Day 13) in its own community category, with no requirements on the graph', () => {
+    const algorithm = getAlgorithmById('label-propagation')
+    expect(algorithm?.category).toBe('community')
+    expect(algorithm?.requirements).toEqual({})
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(26)
+  })
 })

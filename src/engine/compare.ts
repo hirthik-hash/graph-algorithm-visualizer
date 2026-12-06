@@ -61,6 +61,7 @@ export const BIG_O: Record<string, { time: string; space: string }> = {
   'greedy-coloring': { time: 'O(V log V + E)', space: 'O(V + E)' },
   'exact-coloring': { time: 'exponential in V (step-limited)', space: 'O(V + E)' },
   pagerank: { time: 'O(k (V + E)) for k passes', space: 'O(V + E)' },
+  'label-propagation': { time: 'O(k (V + E)) for k passes', space: 'O(V + E)' },
   'bridges-articulation': { time: 'O(V + E)', space: 'O(V)' },
 }
 
