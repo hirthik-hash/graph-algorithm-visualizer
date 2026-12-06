@@ -118,6 +118,18 @@ All notable changes to this project. Format loosely follows
   shrinks the change by at least the damping factor. Exact coloring also gets a
   scale warning above 40 nodes, where its search can reach its step limit.
   21 new tests (606 total).
+- **v2.0 Day 13 - Label Propagation community detection.** Every node starts in a
+  community of its own and repeatedly adopts the label most common among its
+  neighbors until nothing changes; communities show in the same palette as graph
+  coloring, with their number printed (a new assign_community event). The usual
+  random tie-breaks are replaced by fixed ones so every run is identical, and a
+  node keeps its label on a tie, which makes each switch strictly increase the
+  edges whose ends agree, so it always settles. A new modularity score is
+  reported with the result, checked against an independent matrix formula,
+  hand-worked values (two 4-cliques joined by an edge score 0.4231) and the
+  karate club. A known weakness is recorded in a test: two cliques joined by a
+  single edge merge into one community, which Louvain will fix.
+  19 new tests (625 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
