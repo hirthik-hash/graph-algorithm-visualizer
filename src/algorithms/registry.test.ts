@@ -118,4 +118,11 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual({})
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(27)
   })
+
+  it('includes Held-Karp (v2 Day 15) in its own tour category, with no requirements on the graph', () => {
+    const algorithm = getAlgorithmById('held-karp')
+    expect(algorithm?.category).toBe('tour')
+    expect(algorithm?.requirements).toEqual({})
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(28)
+  })
 })

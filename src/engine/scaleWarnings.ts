@@ -40,13 +40,30 @@ function exactColoringScaleWarning(graph: Graph): string | null {
 }
 
 /**
+ * The most nodes Held-Karp accepts (see heldKarp.ts, which refuses more): its table
+ * has about n * 2^n entries, so every added node doubles the work and the memory.
+ */
+const HELD_KARP_MAX_NODES = 16
+
+/** A heads-up before Held-Karp runs on a graph with more nodes than it accepts. */
+function heldKarpScaleWarning(graph: Graph): string | null {
+  const n = graph.nodes.length
+  if (n <= HELD_KARP_MAX_NODES) return null
+  return (
+    `Held-Karp tries every subset of the other nodes, so its work doubles with each added node, and it accepts at most ${HELD_KARP_MAX_NODES} nodes. ` +
+    `This graph has ${n} nodes, so the run will stop without a tour.`
+  )
+}
+
+/**
  * A human-readable warning if `algorithm` could be genuinely heavy on
- * `graph`, or null if there's nothing worth flagging. Exact coloring warns about run time (see exactColoringScaleWarning); Floyd-Warshall has
+ * `graph`, or null if there's nothing worth flagging. Exact coloring and Held-Karp warn about run time (see the helpers above); Floyd-Warshall has
  * a rule today — it's the one algorithm in this project whose memory use
  * grows as the CUBE of the node count (see docs/audit-v1.md).
  */
 export function algorithmScaleWarning(graph: Graph, algorithm: Algorithm): string | null {
   if (algorithm.id === 'exact-coloring') return exactColoringScaleWarning(graph)
+  if (algorithm.id === 'held-karp') return heldKarpScaleWarning(graph)
   if (algorithm.id !== 'floyd-warshall') return null
   const n = graph.nodes.length
   if (n <= FLOYD_WARSHALL_WARNING_THRESHOLD) return null

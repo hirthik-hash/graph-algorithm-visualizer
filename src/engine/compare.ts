@@ -63,6 +63,7 @@ export const BIG_O: Record<string, { time: string; space: string }> = {
   pagerank: { time: 'O(k (V + E)) for k passes', space: 'O(V + E)' },
   'label-propagation': { time: 'O(k (V + E)) for k passes', space: 'O(V + E)' },
   louvain: { time: 'O(E) per level, a few levels in practice', space: 'O(V + E)' },
+  'held-karp': { time: 'O(n^2 * 2^n)', space: 'O(n * 2^n)' },
   'bridges-articulation': { time: 'O(V + E)', space: 'O(V)' },
 }
 

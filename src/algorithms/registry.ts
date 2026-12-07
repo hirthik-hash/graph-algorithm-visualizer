@@ -26,6 +26,7 @@ import { exactColoringAlgorithm } from './exactColoring'
 import { floydWarshallAlgorithm } from './floydWarshall'
 import { fordFulkersonAlgorithm } from './fordFulkerson'
 import { greedyColoringAlgorithm } from './greedyColoring'
+import { heldKarpAlgorithm } from './heldKarp'
 import { hierholzerAlgorithm } from './hierholzer'
 import { hopcroftKarpAlgorithm } from './hopcroftKarp'
 import { johnsonAlgorithm } from './johnson'
@@ -57,6 +58,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   pageRankAlgorithm,
   labelPropagationAlgorithm,
   louvainAlgorithm,
+  heldKarpAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
   boruvkaAlgorithm,
