@@ -142,6 +142,17 @@ All notable changes to this project. Format loosely follows
   a best possible 0.4198. Every move is checked against an independent
   matrix-form modularity.
   13 new tests (638 total).
+- **v2.0 Day 15 - Held-Karp exact TSP.** Finds the cheapest cycle that visits every
+  node once using the graph's own edges, by remembering the best route for every
+  subset of nodes (about n^2 * 2^n steps instead of (n - 1)!). Directed edges are
+  used in their own direction, parallel edges use the cheapest, unweighted graphs
+  count 1 per edge, negative weights work, and when no such cycle exists it says
+  so. The subset table is reported one layer at a time (a new subset_layer event)
+  and the final tour is drawn and numbered with the trail_edge event from the
+  Euler trails. It refuses graphs above 16 nodes, with a scale warning before the
+  run. Checked against trying every ordering on 160 random graphs, the classic
+  four-city example (cost 80) and a 16-node ring.
+  19 new tests (657 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 

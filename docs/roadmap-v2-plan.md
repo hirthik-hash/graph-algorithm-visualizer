@@ -25,7 +25,9 @@ day ends in a tested, building, committed state.
 - v2.0 Day 13 DONE: Label Propagation community detection (with the community display and
   a modularity score), 625 tests (59 files).
 - v2.0 Day 14 DONE: Louvain community detection, 638 tests (60 files).
-- Next: Day 15 (TSP / Held-Karp).
+- v2.0 Day 15 DONE: Held-Karp exact TSP (with a scale warning above 16 nodes), 657 tests
+  (62 files). Item 7 of the order list is complete.
+- Next: decide the V2.0 wrap-up from the order list.
 
 ## Stages
 
@@ -52,7 +54,7 @@ day ends in a tested, building, committed state.
 6. Ford-Fulkerson and Edmonds-Karp DONE (Day 6), Dinic DONE (Day 8), Hopcroft-Karp
    matching DONE (Day 9).
 7. Euler path/circuit (DONE, Day 10), graph coloring (DONE, Day 11), PageRank (DONE, Day 12; first iterative numeric
-   algorithm), community detection (DONE, Days 13-14), TSP / Held-Karp (small graphs only,
+   algorithm), community detection (DONE, Days 13-14), TSP / Held-Karp (DONE, Day 15; small graphs only,
    reuse the scale-warning system).
 
 ## Graph builder from a description (planned, V2.1)

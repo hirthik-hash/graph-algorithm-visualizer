@@ -21,7 +21,7 @@ and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for what's done and what's next.
 - **Draw a graph by hand** on an SVG canvas — click to add nodes, drag to move
   them, click two nodes to connect them, click a weight directly on the canvas
   to edit it in place, toggle directed/weighted.
-- **Twenty-seven algorithms**, each stepped through event by event with
+- **Twenty-eight algorithms**, each stepped through event by event with
   play/pause, step forward/back, a scrubber, adjustable speed, and keyboard
   shortcuts (`←`/`→` to step, `Space` to play/pause, `Home`/`End`):
   - Traversal: Breadth-First Search, Depth-First Search, Count Reachable Nodes
@@ -33,6 +33,7 @@ and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for what's done and what's next.
   - Graph coloring: Greedy (Welsh-Powell) and Exact (DSATUR backtracking)
   - Ranking: PageRank (importance scores by repeated passes)
   - Community detection: Label Propagation (spreading labels) and Louvain (modularity)
+  - Tours: Held-Karp (exact traveling salesman, up to 16 nodes)
   - Minimum spanning tree: Prim's Algorithm, Kruskal's Algorithm, Boruvka's Algorithm
   - Ordering: Kahn's Topological Sort, DFS Topological Sort
   - Connectivity: Tarjan's and Kosaraju's Strongly Connected Components, Bridges &
@@ -160,7 +161,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 A living list of deliberate simplifications and known gaps is kept inline in
 the relevant source files (search for `Known limitation` or "documented, not
-accidental" in comments). Notably: only 4 of 27 algorithms have Code↔Graph
+accidental" in comments). Notably: only 4 of 28 algorithms have Code↔Graph
 Sync pseudocode; the step-reasoning "Why" breakdown covers shortest-path
 algorithms only, not MST or topological ones yet; Quiz Mode's `bfs-order`
 question is graded against one specific run's order, not "any valid order";
