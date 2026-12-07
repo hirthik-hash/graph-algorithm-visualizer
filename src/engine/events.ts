@@ -256,6 +256,23 @@ export interface AssignCommunityEvent {
   previousCommunity: number | null
 }
 
+/**
+ * One layer of a subset dynamic program finished (Held-Karp). The table is far
+ * too large to narrate cell by cell, so each layer is reported as a whole:
+ * size is how many of the other nodes the routes in this layer have visited,
+ * of is how many other nodes there are in all, subsets is how many different
+ * combinations of that size were solved, and cheapest is the cost of the
+ * cheapest partial route among them (null when none can be built from the
+ * available edges).
+ */
+export interface SubsetLayerEvent {
+  type: 'subset_layer'
+  size: number
+  of: number
+  subsets: number
+  cheapest: number | null
+}
+
 /** The algorithm is done. `result` carries algorithm-specific outputs (JSON only). */
 export interface FinishEvent {
   type: 'finish'
@@ -283,6 +300,7 @@ export type AlgorithmEvent =
   | ColorNodeEvent
   | RankUpdateEvent
   | AssignCommunityEvent
+  | SubsetLayerEvent
   | FinishEvent
 
 export type AlgorithmEventType = AlgorithmEvent['type']
@@ -314,6 +332,7 @@ const EVENT_TYPE_SET: Record<AlgorithmEventType, true> = {
   color_node: true,
   rank_update: true,
   assign_community: true,
+  subset_layer: true,
   finish: true,
 }
 

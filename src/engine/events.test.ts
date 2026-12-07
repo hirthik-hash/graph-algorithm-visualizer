@@ -34,6 +34,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   color_node: { type: 'color_node', nodeId: 'B', color: 2, previousColor: null },
   rank_update: { type: 'rank_update', iteration: 0, nodeIds: ['A', 'B'], ranks: [0.5, 0.5], change: null, settled: false },
   assign_community: { type: 'assign_community', nodeId: 'B', community: 2, previousCommunity: null },
+  subset_layer: { type: 'subset_layer', size: 2, of: 4, subsets: 6, cheapest: 17 },
   finish: { type: 'finish', result: { hasCycle: false, order: ['A', 'B'], nested: { ok: true } } },
 }
 
@@ -63,6 +64,7 @@ describe('algorithm events', () => {
         'color_node',
         'rank_update',
         'assign_community',
+        'subset_layer',
         'relax_edge',
         'update_distance',
         'visit_node',

@@ -28,6 +28,7 @@ const SAMPLES: Record<AlgorithmEvent['type'], AlgorithmEvent> = {
   color_node: { type: 'color_node', nodeId: 'B', color: 2, previousColor: null },
   rank_update: { type: 'rank_update', iteration: 0, nodeIds: ['A', 'B'], ranks: [0.5, 0.5], change: null, settled: false },
   assign_community: { type: 'assign_community', nodeId: 'B', community: 2, previousCommunity: null },
+  subset_layer: { type: 'subset_layer', size: 2, of: 4, subsets: 6, cheapest: 17 },
   finish: { type: 'finish', result: {} },
 }
 
@@ -175,6 +176,16 @@ describe('explainEvent', () => {
     expect(explainEvent({ type: 'assign_community', nodeId: 'B', community: 3, previousCommunity: 2 })).toBe('Moved B from community 2 to community 3.')
     const labels: Record<string, string> = { B: 'Bee' }
     expect(explainEvent(SAMPLES.assign_community, (id) => labels[id] ?? id)).toBe('Put Bee in community 2.')
+  })
+
+  it('explains a finished layer of a subset dynamic program, with and without a reachable route', () => {
+    expect(explainEvent(SAMPLES.subset_layer)).toBe('Solved every route through 2 of the 4 other nodes (6 combinations); the cheapest partial route costs 17.')
+    expect(explainEvent({ type: 'subset_layer', size: 1, of: 1, subsets: 1, cheapest: 5 })).toBe(
+      'Solved every route through 1 of the 1 other nodes (1 combination); the cheapest partial route costs 5.',
+    )
+    expect(explainEvent({ type: 'subset_layer', size: 3, of: 5, subsets: 10, cheapest: null })).toBe(
+      'Solved every route through 3 of the 5 other nodes (10 combinations); none of them can be built from the available edges.',
+    )
   })
 
   it('explains SCC, bridge, and articulation-point events', () => {

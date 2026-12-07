@@ -152,6 +152,12 @@ export function explainEvent(event: AlgorithmEvent, labelOf: (nodeId: string) =>
       return `Moved ${node} from community ${event.previousCommunity} to community ${event.community}.`
     }
 
+    case 'subset_layer': {
+      const combos = `${event.subsets} ${event.subsets === 1 ? 'combination' : 'combinations'}`
+      const ending = event.cheapest === null ? 'none of them can be built from the available edges.' : `the cheapest partial route costs ${event.cheapest}.`
+      return `Solved every route through ${event.size} of the ${event.of} other nodes (${combos}); ${ending}`
+    }
+
     case 'finish':
       return typeof event.result.reason === 'string' ? `Finished: ${event.result.reason}.` : 'Finished.'
 
