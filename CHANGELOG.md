@@ -128,8 +128,20 @@ All notable changes to this project. Format loosely follows
   reported with the result, checked against an independent matrix formula,
   hand-worked values (two 4-cliques joined by an edge score 0.4231) and the
   karate club. A known weakness is recorded in a test: two cliques joined by a
-  single edge merge into one community, which Louvain will fix.
+  single edge can merge into one community (it depends where the edge attaches),
+  which Louvain avoids.
   19 new tests (625 total).
+- **v2.0 Day 14 - Louvain community detection.** Finds communities by directly
+  improving modularity: every node starts alone and moves to the neighboring
+  community that raises modularity most, then each community collapses into one
+  supernode and the process repeats on the smaller graph, so whole groups merge
+  (shown as consecutive per-node events). Each move uses an exact integer score
+  and strictly raises modularity, so it always settles and, unlike label
+  propagation, keeps two cliques joined by one edge apart (modularity 0.4231).
+  On the karate club it reaches 0.4188, against 0.188 for label propagation and
+  a best possible 0.4198. Every move is checked against an independent
+  matrix-form modularity.
+  13 new tests (638 total).
 
 ## [1.1.0] — v1.0 → v2.0 evolution, Milestones 1–6
 
