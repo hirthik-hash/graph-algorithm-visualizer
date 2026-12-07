@@ -33,6 +33,7 @@ import { kahnsTopoSortAlgorithm } from './kahnsTopoSort'
 import { kosarajuSccAlgorithm } from './kosarajuScc'
 import { kruskalAlgorithm } from './kruskal'
 import { labelPropagationAlgorithm } from './labelPropagation'
+import { louvainAlgorithm } from './louvain'
 import { pageRankAlgorithm } from './pageRank'
 import { primAlgorithm } from './prim'
 import { tarjanSccAlgorithm } from './tarjanScc'
@@ -55,6 +56,7 @@ export const ALGORITHM_REGISTRY: readonly Algorithm[] = [
   exactColoringAlgorithm,
   pageRankAlgorithm,
   labelPropagationAlgorithm,
+  louvainAlgorithm,
   primAlgorithm,
   kruskalAlgorithm,
   boruvkaAlgorithm,

@@ -111,4 +111,11 @@ describe('algorithm registry', () => {
     expect(algorithm?.requirements).toEqual({})
     expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(26)
   })
+
+  it('includes Louvain (v2 Day 14) next to Label Propagation in the community category, with no requirements on the graph', () => {
+    const algorithm = getAlgorithmById('louvain')
+    expect(algorithm?.category).toBe('community')
+    expect(algorithm?.requirements).toEqual({})
+    expect(ALGORITHM_REGISTRY.length).toBeGreaterThanOrEqual(27)
+  })
 })
