@@ -5,6 +5,29 @@ All notable changes to this project. Format loosely follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [2.0.0] - 2026-12-08
+
+Version 2.0 turns the visualizer into a graph algorithms laboratory: 28
+algorithms in 13 picker groups (up from 13 algorithms) and 657 tests (up
+from 425).
+
+- New families: network flow (Ford-Fulkerson, Edmonds-Karp, Dinic), bipartite
+  matching (Hopcroft-Karp), Euler trails (Hierholzer), graph coloring (greedy
+  and exact), PageRank, community detection (Label Propagation, Louvain) and
+  exact TSP (Held-Karp), plus Kosaraju's SCC, Bidirectional Search, Boruvka's
+  MST and Johnson's all-pairs algorithm.
+- New ways to see a run: flow on the edges with the minimum cut, numbered
+  trails and tours, node colors and communities, and rank shading, each driven
+  by its own event type and explained in plain English.
+- A run that cannot produce an answer now says why in the log (for example "no
+  Euler trail exists because ..."), and size warnings cover Exact Coloring and
+  Held-Karp as well as Floyd-Warshall.
+- docs/v2-smoke-test.md lists the browser checks to run before a release.
+
+The day-by-day entries follow.
+
 ### Added
 - **v2.0 Day 1 - Kosaraju's Strongly Connected Components.** The two-pass
   counterpart to Tarjan's (a DFS, then a DFS on the transposed graph), so the
