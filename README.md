@@ -14,7 +14,8 @@ This project started as a 23-day build plan and, once complete, moved into a
 milestone-based `v1.0 → v2.0` evolution: an audit, targeted fixes, a
 navigation redesign, deeper step explanations, a performance pass, and new
 algorithm families. See [`CHANGELOG.md`](CHANGELOG.md) for the full history
-and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for what's done and what's next.
+and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for the v1.0 to v2.0 milestones, and
+[`docs/roadmap-v2-plan.md`](docs/roadmap-v2-plan.md) for the v2.x plan (what's done and what's next).
 
 ## Features
 
@@ -69,14 +70,14 @@ and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for what's done and what's next.
 - **Export a run**: a step-by-step trace as a printable report (via your
   browser's own "Save as PDF", with a plain-file fallback if the browser
   blocks the print window), or a PNG snapshot of the current canvas.
-- **A performance-aware Floyd-Warshall**: a non-blocking warning appears when
+- **A performance-aware Floyd-Warshall** (plus size warnings for Exact Coloring above 40 nodes and Held-Karp above 16): a non-blocking warning appears when
   its memory footprint (which grows as the cube of the node count) could
   genuinely matter for your graph, computed from the graph in front of you,
   not a generic disclaimer.
 - **Organized navigation**: everything below the always-visible canvas is
   grouped into five collapsible sections (Graph, Algorithms, Analysis,
   Learning, Tools) instead of one long undifferentiated scroll.
-- Built to be **extended**: adding a fourteenth algorithm needs one file and
+- Built to be **extended**: adding another algorithm needs one file and
   two lines of registration — see
   [`docs/adding-an-algorithm.md`](docs/adding-an-algorithm.md).
 

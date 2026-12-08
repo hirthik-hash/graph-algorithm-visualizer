@@ -8,7 +8,8 @@ line anymore — each milestone is scoped, delivered, and verified on its own,
 the same test/lint/build discipline as every day before it.
 
 **Status: Milestones 1–6 complete (tagged `v1.1.0`, 425 tests). Milestone 7
-(this document's own update, plus the changelog) is in progress.**
+(this document's own update, plus the changelog) is complete, and the v2.x work
+continues in `docs/roadmap-v2-plan.md`.**
 
 ## Milestone 1 — Baseline freeze + audit ✅
 - Tagged `v1.0.0`.
@@ -72,7 +73,7 @@ scale-chasing:
 - Network flow, matching, and the rest of the original v2 backlog remain
   possible later, but aren't scoped here.
 
-## Milestone 7 — Release polish (in progress)
+## Milestone 7 — Release polish ✅
 - README refreshed to reflect Milestones 1–6: the algorithm count (13),
   new features (undo/redo, step reasoning, scale warnings, collapsible
   navigation), and an updated known-limitations list.
