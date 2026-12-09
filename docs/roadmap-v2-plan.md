@@ -27,7 +27,7 @@ day ends in a tested, building, committed state.
 - v2.0 Day 14 DONE: Louvain community detection, 638 tests (60 files).
 - v2.0 Day 15 DONE: Held-Karp exact TSP (with a scale warning above 16 nodes), 657 tests
   (62 files). Item 7 of the order list is complete.
-- Next: decide the V2.0 wrap-up from the order list.
+- Next: wrap V2.0 (push to GitHub, tag v2.0.0), then the V2.1 workspace redesign (see the V2.1 plan at the end).
 
 ## Stages
 
@@ -92,3 +92,45 @@ highlights and the category dropdown (by design).
   characters (for example compare.ts) from a paste; edit it in place with
   a byte-safe UTF-8 script. Read files into chat with -Encoding UTF8.
 - Do not claim code is verified unless it ran against the real repo.
+
+## V2.1 plan (revised after the v2.0 review)
+
+Why the order changed: with 28 algorithms, the app's structure is now its
+weakest part, not its algorithms. Findings from using the v2.0 build:
+- The canvas, the playback controls and the explanation log sit in one tall
+  scrolling column, so once you scroll down to "Run an algorithm" the canvas is
+  off screen and you cannot watch the graph while stepping.
+- Getting started is buried: the generator is at the very bottom, and an empty
+  canvas offers no starting point (no examples, no prompt).
+- One native dropdown holds 28 algorithms in 13 groups, with no search, no
+  description and no hint of what kind of graph each one needs.
+- A run's result (the max-flow value, the tour cost, modularity, the number of
+  colors) only exists in the event log or the exported trace, never as a result.
+- The colors, shading and numbering of the newer displays have no legend.
+- Controls are cramped and unevenly styled, and the page has little visual
+  hierarchy.
+
+Order (each step ends tested, building and committed; the UI steps change no
+algorithm code, and any new logic they need is pure and unit-tested):
+1. Workspace shell: a two-pane layout with the canvas and playback bar sticky on
+   the left and a tabbed side panel on the right (Explain, Graph, Analyze,
+   Compare, Learn, Tools). Existing panels move into tabs unchanged; narrow
+   screens stack.
+2. Playback dock: algorithm, start/goal, play/step/speed and the scrubber in one
+   bar that stays visible; the step explanation and event log live in the Explain
+   tab next to the canvas; warnings and notices stay beside the picker.
+3. Algorithm info and picker: an info table (one-line description, what graph it
+   needs, complexity, family) with a test that every registered algorithm has
+   an entry, and a searchable grouped picker that shows it, keeping the greyed-out
+   reasons.
+4. Examples and empty state: an example-graph library (at least one per family,
+   built through the graph model), "Load an example for this algorithm", and an
+   empty-state prompt on the canvas with Generate / Example / Draw choices.
+5. Result card and legend: the finish result shown as a readable result (per
+   algorithm, tested), and a legend for the node and edge styles in use.
+6. Visual polish: design tokens (spacing, color, type), a canvas background,
+   consistent controls and focus states, optional light theme.
+
+After that, the rest of V2.1: pseudocode sync for the algorithms that lack it
+(only 4 of 28 have it), challenge mode, graph layouts (circle, force-directed,
+layered) and the text graph builder, and benchmarking.
