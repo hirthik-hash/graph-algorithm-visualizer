@@ -172,4 +172,4 @@ is only marked "is part of some found component").
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Fill in your name/year before publishing.
+MIT — see [`LICENSE`](LICENSE).
