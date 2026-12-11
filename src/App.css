@@ -841,3 +841,73 @@ select option:disabled {
 .node--color-7 circle { fill: #f472b6; }
 .node--color-8 circle { fill: #a3e635; }
 .node--color-9 circle { fill: #94a3b8; }
+
+/* v2.1 Day 17: workspace shell. The canvas stays in view on the left; the panels live in tabs on the right. */
+.app {
+  max-width: 1480px;
+}
+.app h1 {
+  font-size: 24px;
+  margin: 4px 0 12px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(360px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.workspace-main {
+  position: sticky;
+  top: 8px;
+  min-width: 0;
+}
+.workspace-side {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 6px 8px 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 8px 8px 0 0;
+  background: var(--bg);
+}
+.tab {
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab--active {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--text);
+  margin-bottom: -1px;
+}
+.tab-panel {
+  border-top: none;
+  padding-top: 4px;
+}
+.tab-panel[hidden] {
+  display: none;
+}
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace-main {
+    position: static;
+  }
+}
