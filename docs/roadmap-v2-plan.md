@@ -27,7 +27,9 @@ day ends in a tested, building, committed state.
 - v2.0 Day 14 DONE: Louvain community detection, 638 tests (60 files).
 - v2.0 Day 15 DONE: Held-Karp exact TSP (with a scale warning above 16 nodes), 657 tests
   (62 files). Item 7 of the order list is complete.
-- Next: wrap V2.0 (push to GitHub, tag v2.0.0), then the V2.1 workspace redesign (see the V2.1 plan at the end).
+- v2.0.0 released (tag v2.0.0) and pushed to GitHub.
+- v2.1 Day 17 DONE: workspace shell (canvas beside tabbed panels), 663 tests (64 files).
+- Next: v2.1 Day 18, the playback dock (see the V2.1 plan at the end).
 
 ## Stages
 

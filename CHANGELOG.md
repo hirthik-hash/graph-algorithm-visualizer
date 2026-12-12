@@ -5,7 +5,16 @@ All notable changes to this project. Format loosely follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+- **v2.1 Day 17 - Workspace shell.** The page is now a workspace: the graph canvas
+  stays in view on the left (sticky on wide screens) and everything else sits in
+  tabs on the right: Graph (generator, editing, import/export), Run, Compare,
+  Analyze, Learn and Tools, with the same panels as before. A tab's panel is built
+  the first time it is opened and then kept, so typed text survives switching
+  tabs, and panels you never open are never built. The Graph tab opens first on an
+  empty graph and the Run tab otherwise; the tabs work with the arrow keys, Home
+  and End; narrow screens stack the canvas above the tabs.
+  6 new tests (663 total).
 
 ## [2.0.0] - 2026-12-08
 

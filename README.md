@@ -74,9 +74,9 @@ and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for the v1.0 to v2.0 milestones, 
   its memory footprint (which grows as the cube of the node count) could
   genuinely matter for your graph, computed from the graph in front of you,
   not a generic disclaimer.
-- **Organized navigation**: everything below the always-visible canvas is
-  grouped into five collapsible sections (Graph, Algorithms, Analysis,
-  Learning, Tools) instead of one long undifferentiated scroll.
+- **Organized navigation**: the canvas stays in view on the left while the rest of the app lives in
+  six tabs on the right (Graph, Run, Compare, Analyze, Learn, Tools), instead of
+  one long undifferentiated scroll.
 - Built to be **extended**: adding another algorithm needs one file and
   two lines of registration — see
   [`docs/adding-an-algorithm.md`](docs/adding-an-algorithm.md).
