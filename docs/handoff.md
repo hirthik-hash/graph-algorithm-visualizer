@@ -1,0 +1,97 @@
+# Handoff: working on this project with an AI assistant
+
+Read this first in a new chat. It holds what does not change from day to day.
+What is done and what comes next lives in docs/roadmap-v2-plan.md (the Status
+list and the V2.1 plan); `git log --oneline -10` shows the latest commits.
+
+## The project
+
+Graph Algorithm Visualizer: React 19 + TypeScript (strict, pinned to exactly
+6.0.3) + Vite + Vitest + ESLint + Zustand, with a raw SVG canvas and no backend.
+Repo: D:\graph-algorithm-visualizer, GitHub hirthik-hash/graph-algorithm-visualizer,
+branch main, released as v2.0.0 (28 algorithms in 13 picker groups). The owner
+works in Windows PowerShell 5.1.
+
+## How the assistant delivers work
+
+- Small PowerShell chunks, each safe to apply on its own and ending in a check
+  command (a file-exists listing, tsc, eslint, a focused test run). The last chunk
+  of a day is npm test, npx eslint src, npm run build, the exact expected test
+  count, and a git add plus commit. If a reply would be long, split it into parts
+  and wait for "next": one very long reply once cost days.
+- New files go in with here-strings: @'...'@ | Set-Content -Path "..." -Encoding utf8.
+  A script that edits several files is all-or-nothing: check every anchor first,
+  write only if every check passes, and refuse to run twice (a marker guard).
+- README.md and CHANGELOG.md are updated at the end of every day (entries go
+  under [Unreleased]), and so is the status list in docs/roadmap-v2-plan.md.
+- Always state the exact expected test count and file count.
+- Say what was and was not run. The assistant's own sandbox cannot see this repo:
+  it builds a scratch project with stand-ins and tests edit scripts on mock
+  copies of the files, so only the owner's own npm test, build and browser are
+  proof. Never call something verified that only ran against stand-ins, and never
+  describe how the page looks without having seen it.
+- Tests are checked by breaking the code on purpose (mutation checking): a test
+  that still passes with the code broken gets rewritten. Algorithms are checked
+  against an independent reference (brute force, or a different formula), not
+  against themselves.
+
+## Things that have bitten before
+
+- Files with non-ASCII characters (accents, dashes, arrows, the multiplication
+  sign, the ellipsis) must never be rewritten from a paste: Windows PowerShell 5.1
+  turns them into mojibake. Edit them in place with a byte-safe script
+  ([System.IO.File]::ReadAllText / WriteAllText with UTF8Encoding($false)) and
+  single-line anchors, because a file may be LF or CRLF. Known ones: README.md,
+  CHANGELOG.md, docs/roadmap-v2.md, src/engine/compare.ts, src/engine/explain.ts,
+  src/engine/scaleWarnings.ts, src/ui/GraphCanvas.tsx, src/ui/PlaybackControls.tsx.
+  Check any file first: Select-String -Path FILE -Pattern '[^\x00-\x7F]' -Quiet.
+  Keep every new file ASCII-only (write &middot; style entities in JSX).
+- Read files into the chat with Get-Content -Encoding UTF8.
+- Never put angle-bracket placeholder text in a command (PowerShell reads it as
+  redirection); use a variable the owner edits.
+- Vitest here only runs *.test.ts files: a *.test.tsx was silently skipped on
+  Day 17 (3 tests missing from the count). Write component tests as .test.ts with
+  createElement, and compare the test count from the run with the predicted one.
+- Say so when an assumption about a file the assistant has not seen matters (for
+  example whether the picker shows scale warnings), and ask for the file.
+
+## Architecture
+
+Algorithm -> events -> step engine -> highlights -> explanation -> playback ->
+comparison. An algorithm is a pure function (graph, options) -> event list; it is
+deterministic and iterative (nothing recursive deep enough to overflow on 20,000
+nodes).
+- A new event type touches: src/engine/events.ts (the interface, the union and
+  the EVENT_TYPE_SET record), explain.ts (a case), events.test.ts (a sample and
+  the type list), explain.test.ts (a sample and a test), highlights.ts and its
+  test (if it has visual state), GraphCanvas.tsx and App.css (if it is drawn).
+- A new category touches AlgorithmCategory in src/engine/algorithm.ts and
+  CATEGORY_ORDER / CATEGORY_LABEL in src/ui/PlaybackControls.tsx.
+- A new algorithm: its file and test, src/algorithms/registry.ts and
+  registry.test.ts, a row in BIG_O in src/engine/compare.ts, a scale-warning rule
+  in src/engine/scaleWarnings.ts if its cost explodes (keyed by algorithm id),
+  and the docs. src/algorithms/scaleStress.test.ts runs every registered
+  algorithm on generated graphs at 80 nodes, so a new one must stay fast and
+  never throw.
+- A finish event whose result has a text "reason" is explained as "Finished:
+  <reason>."; use it when a run has no (complete) answer.
+- Display vocabulary so far: flow_update, augment_path and min_cut_found (network
+  flow), trail_edge (Euler trails and tours), color_node, rank_update,
+  assign_community and subset_layer; the older events are in events.ts.
+
+## The UI today (v2.1)
+
+src/App.tsx is the workspace shell: the canvas on the left (sticky), tabs on the
+right (Graph, Run, Compare, Analyze, Learn, Tools) through src/ui/WorkspaceTabs.tsx,
+with the old panels unchanged inside. src/ui/PlaybackControls.tsx (about 270
+lines) still does five jobs: the algorithm picker, notices and scale warnings,
+keyboard shortcuts, the playback buttons, and the explanation and event log; the
+v2.1 plan splits it up. src/ui/CollapsibleSection.tsx is unused (its CSS classes
+are reused by the tab panels). Zustand stores: src/ui/graphStore.ts (the graph
+and its undo history) and src/ui/playbackStore.ts (the run).
+docs/v2-smoke-test.md is the browser checklist to re-run after UI changes.
+
+## Starting a new chat
+
+Paste this file and docs/roadmap-v2-plan.md, say which day is next, and paste
+the files that day needs (the assistant should ask for any it has not seen).
