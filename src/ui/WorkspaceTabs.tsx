@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The workspace tabs (v2.1 Day 17): the side panel next to the canvas. Each tab
  * holds the panels that used to be stacked below the canvas, unchanged.
  *
@@ -40,6 +40,7 @@ export default function WorkspaceTabs({ tabs, initialId, label }: WorkspaceTabsP
     const next = nextTabIndex(index, tabs.length, event.key)
     if (next === null) return
     event.preventDefault()
+    event.stopPropagation() // these keys belong to the tabs; the window-level step shortcuts must not react too
     open(tabs[next].id)
     buttons.current[next]?.focus()
   }
