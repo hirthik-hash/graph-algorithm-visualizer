@@ -911,3 +911,21 @@ select option:disabled {
     position: static;
   }
 }
+
+/* v2.1 Day 18: the algorithm dock sits under the canvas and stays in view with it. */
+.workspace-main {
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+}
+.dock {
+  margin-top: 12px;
+}
+.explain .event-log {
+  max-height: 420px;
+}
+@media (max-width: 960px) {
+  .workspace-main {
+    max-height: none;
+    overflow: visible;
+  }
+}

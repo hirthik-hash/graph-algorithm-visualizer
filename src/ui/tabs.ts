@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Pure helpers for the workspace tabs (v2.1 Day 17), kept apart from the React
  * component so the keyboard and first-tab rules can be unit-tested.
  */
@@ -24,7 +24,7 @@ export function nextTabIndex(current: number, count: number, key: string): numbe
   }
 }
 
-/** The tab to open first: Graph for an empty graph (that is where the generator is), otherwise Run. */
-export function initialTab(nodeCount: number): 'graph' | 'run' {
-  return nodeCount === 0 ? 'graph' : 'run'
+/** The tab to open first: Graph for an empty graph (that is where the generator is), otherwise Explain. */
+export function initialTab(nodeCount: number): 'graph' | 'explain' {
+  return nodeCount === 0 ? 'graph' : 'explain'
 }

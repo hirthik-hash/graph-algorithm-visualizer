@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import './App.css'
+import AlgorithmDock from './ui/AlgorithmDock'
 import AnalysisPanel from './ui/AnalysisPanel'
 import CodeSyncPanel from './ui/CodeSyncPanel'
 import ComparisonPanel from './ui/ComparisonPanel'
+import ExplainPanel from './ui/ExplainPanel'
 import FloydWarshallView from './ui/FloydWarshallView'
 import GeneratorPanel from './ui/GeneratorPanel'
 import GraphCanvas from './ui/GraphCanvas'
 import GraphControls from './ui/GraphControls'
 import ImportExportPanel from './ui/ImportExportPanel'
-import PlaybackControls from './ui/PlaybackControls'
 import QuizPanel from './ui/QuizPanel'
 import RepresentationPanels from './ui/RepresentationPanels'
 import ShareLinkPanel from './ui/ShareLinkPanel'
@@ -20,13 +21,14 @@ import { useGraphStore } from './ui/graphStore'
 import { initialTab } from './ui/tabs'
 
 /**
- * v2.1 Day 17: the workspace shell. The canvas stays in view on the left (it is
- * sticky on wide screens) while everything else lives in tabs on the right, so
- * you can watch the graph while you step through a run or edit it. Narrow
- * screens stack the two. The tabs hold the same panels as before, unchanged:
- * Graph (generator, editing, import/export), Run (picker and playback),
- * Compare, Analyze, Learn and Tools. The Graph tab opens first on an empty
- * graph, since that is where the generator is, and the Run tab otherwise.
+ * v2.1 Days 17-18: the workspace. The canvas and the algorithm dock (picker,
+ * start/goal, play and step controls, speed, scrubber) stay in view on the left
+ * (sticky on wide screens), so you can watch the graph while you drive a run or
+ * edit it. Everything else lives in tabs on the right: Graph (generator, editing,
+ * import/export), Explain (what the current step means, the why, the event log),
+ * Compare, Analyze, Learn and Tools. Narrow screens stack the two. The Graph tab
+ * opens first on an empty graph, since that is where the generator is, and the
+ * Explain tab otherwise.
  */
 export default function App() {
   const notice = useGraphStore((s) => s.notice)
@@ -48,11 +50,11 @@ export default function App() {
       ),
     },
     {
-      id: 'run',
-      label: 'Run',
+      id: 'explain',
+      label: 'Explain',
       content: (
         <>
-          <PlaybackControls />
+          <ExplainPanel />
           <FloydWarshallView />
         </>
       ),
@@ -111,6 +113,7 @@ export default function App() {
             Click empty space to add a node &middot; drag a node to move it &middot; click a node, then another, to connect
             them &middot; click a node twice quickly to delete it &middot; {nodeCount} nodes, {edgeCount} edges
           </p>
+          <AlgorithmDock />
         </div>
         <aside className="workspace-side" aria-label="Controls">
           <WorkspaceTabs tabs={tabs} initialId={firstTab} label="Workspace sections" />

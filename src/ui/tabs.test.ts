@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { initialTab, nextTabIndex } from './tabs'
 
 describe('workspace tab helpers', () => {
@@ -18,9 +18,9 @@ describe('workspace tab helpers', () => {
     expect(nextTabIndex(0, 1, 'ArrowRight')).toBe(0) // a single tab stays put
   })
 
-  it('opens the Graph tab for an empty graph, where the generator lives, and the Run tab once there are nodes', () => {
+  it('opens the Graph tab for an empty graph, where the generator lives, and the Explain tab once there are nodes', () => {
     expect(initialTab(0)).toBe('graph')
-    expect(initialTab(1)).toBe('run')
-    expect(initialTab(40)).toBe('run')
+    expect(initialTab(1)).toBe('explain')
+    expect(initialTab(40)).toBe('explain')
   })
 })
