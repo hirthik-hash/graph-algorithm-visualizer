@@ -29,7 +29,8 @@ day ends in a tested, building, committed state.
   (62 files). Item 7 of the order list is complete.
 - v2.0.0 released (tag v2.0.0) and pushed to GitHub.
 - v2.1 Day 17 DONE: workspace shell (canvas beside tabbed panels), 663 tests (64 files).
-- Next: v2.1 Day 18, the playback dock (see the V2.1 plan at the end).
+- v2.1 Day 18 DONE: algorithm dock and the Explain tab, 669 tests (66 files).
+- Next: v2.1 Day 19, the algorithm info table and a searchable picker (see the V2.1 plan at the end).
 
 ## Stages
 

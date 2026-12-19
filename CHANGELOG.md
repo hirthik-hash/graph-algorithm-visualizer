@@ -15,6 +15,17 @@ All notable changes to this project. Format loosely follows
   empty graph and the Run tab otherwise; the tabs work with the arrow keys, Home
   and End; narrow screens stack the canvas above the tabs.
   6 new tests (663 total).
+- **v2.1 Day 18 - Algorithm dock.** Choosing and driving a run now sits under the
+  canvas in one bar that stays in view with the graph: the algorithm picker, the
+  start and goal selectors (named Source and Sink for the flow algorithms), the
+  notices that belong with them (why an algorithm cannot run, size warnings, a run
+  cleared by a graph edit), the play and step buttons, the speed and the scrubber.
+  The step explanation, the Why breakdown and the event log moved to a new Explain
+  tab, with a hint before a run starts. The keyboard shortcuts (arrows, Space,
+  Home, End) now work from every tab, and no longer also fire when the arrow keys
+  move between tabs (a Day 17 bug). The picker's group order and labels are tested
+  code, and a test fails if an algorithm's category has no group.
+  6 new tests (669 total).
 
 ## [2.0.0] - 2026-12-08
 

@@ -43,7 +43,7 @@ works in Windows PowerShell 5.1.
   ([System.IO.File]::ReadAllText / WriteAllText with UTF8Encoding($false)) and
   single-line anchors, because a file may be LF or CRLF. Known ones: README.md,
   CHANGELOG.md, docs/roadmap-v2.md, src/engine/compare.ts, src/engine/explain.ts,
-  src/engine/scaleWarnings.ts, src/ui/GraphCanvas.tsx, src/ui/PlaybackControls.tsx.
+  src/engine/scaleWarnings.ts, src/ui/GraphCanvas.tsx.
   Check any file first: Select-String -Path FILE -Pattern '[^\x00-\x7F]' -Quiet.
   Keep every new file ASCII-only (write &middot; style entities in JSX).
 - Read files into the chat with Get-Content -Encoding UTF8.
@@ -54,6 +54,12 @@ works in Windows PowerShell 5.1.
   createElement, and compare the test count from the run with the predicted one.
 - Say so when an assumption about a file the assistant has not seen matters (for
   example whether the picker shows scale warnings), and ask for the file.
+- A command that prints nothing proves nothing: confirm a step ran with git status --short. A build's CSS
+  file name is a content hash and its module count changes when UI files change; on Day 18 an unchanged
+  CSS name showed the switch-over script had not been applied.
+- A safety check that refuses to continue is not a failure: read its message, then fix the check or the
+  file (on Day 18 the PlaybackControls check stopped on a mention in a comment, so it was narrowed to
+  real imports).
 
 ## Architecture
 
@@ -66,7 +72,7 @@ nodes).
   the type list), explain.test.ts (a sample and a test), highlights.ts and its
   test (if it has visual state), GraphCanvas.tsx and App.css (if it is drawn).
 - A new category touches AlgorithmCategory in src/engine/algorithm.ts and
-  CATEGORY_ORDER / CATEGORY_LABEL in src/ui/PlaybackControls.tsx.
+  CATEGORY_ORDER / CATEGORY_LABEL in src/ui/pickerLabels.ts.
 - A new algorithm: its file and test, src/algorithms/registry.ts and
   registry.test.ts, a row in BIG_O in src/engine/compare.ts, a scale-warning rule
   in src/engine/scaleWarnings.ts if its cost explodes (keyed by algorithm id),
@@ -81,12 +87,12 @@ nodes).
 
 ## The UI today (v2.1)
 
-src/App.tsx is the workspace shell: the canvas on the left (sticky), tabs on the
-right (Graph, Run, Compare, Analyze, Learn, Tools) through src/ui/WorkspaceTabs.tsx,
-with the old panels unchanged inside. src/ui/PlaybackControls.tsx (about 270
-lines) still does five jobs: the algorithm picker, notices and scale warnings,
-keyboard shortcuts, the playback buttons, and the explanation and event log; the
-v2.1 plan splits it up. src/ui/CollapsibleSection.tsx is unused (its CSS classes
+src/App.tsx is the workspace shell: the canvas and the algorithm dock on the left (sticky), tabs on the
+right (Graph, Explain, Compare, Analyze, Learn, Tools) through src/ui/WorkspaceTabs.tsx,
+with the old panels unchanged inside. src/ui/AlgorithmDock.tsx holds the picker (labels in
+src/ui/pickerLabels.ts), the notices and scale warnings, the play and step buttons, the speed and
+the scrubber; src/ui/ExplainPanel.tsx shows the step explanation and the event log; the
+keyboard shortcuts live in src/ui/usePlaybackShortcuts.ts. src/ui/CollapsibleSection.tsx is unused (its CSS classes
 are reused by the tab panels). Zustand stores: src/ui/graphStore.ts (the graph
 and its undo history) and src/ui/playbackStore.ts (the run).
 docs/v2-smoke-test.md is the browser checklist to re-run after UI changes.
