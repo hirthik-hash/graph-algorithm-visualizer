@@ -39,7 +39,10 @@ and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for the v1.0 to v2.0 milestones, 
   - Ordering: Kahn's Topological Sort, DFS Topological Sort
   - Connectivity: Tarjan's and Kosaraju's Strongly Connected Components, Bridges &
     Articulation Points
-  - The algorithm picker groups these by category and greys out any algorithm
+  - The algorithm picker is a searchable list: it groups these by category, finds
+    an algorithm by name, topic or graph type (try "flow" or "shortest path"),
+    shows a description, what graph it needs and its complexity for every row, and
+    greys out any algorithm
     that can't run on your current graph, with the specific reason why.
 - **Undo/redo** for every graph edit — node and edge add/delete/move/rename,
   weight changes, clearing the graph — with `Ctrl+Z` / `Ctrl+Y` /

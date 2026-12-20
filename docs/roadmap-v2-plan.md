@@ -30,7 +30,13 @@ day ends in a tested, building, committed state.
 - v2.0.0 released (tag v2.0.0) and pushed to GitHub.
 - v2.1 Day 17 DONE: workspace shell (canvas beside tabbed panels), 663 tests (64 files).
 - v2.1 Day 18 DONE: algorithm dock and the Explain tab, 669 tests (66 files).
-- Next: v2.1 Day 19, the algorithm info table and a searchable picker (see the V2.1 plan at the end).
+- v2.1 Day 19 DONE: algorithm info table and searchable picker, 720 tests (71 files).
+- Next: v2.1 Day 20, examples and the empty state (step 4 of the V2.1 plan at the end).
+- Open: count-reachable has no BIG_O row (the picker shows "not listed"); send
+  src/algorithms/countReachable.ts, add the row, then empty knownMissing in
+  src/ui/algorithmInfo.test.ts. Also open: tags v1.0.0 and v1.1.0 on GitHub (not
+  checked), the full docs/v2-smoke-test.md run, and deleting the unused
+  src/ui/CollapsibleSection.tsx.
 
 ## Stages
 

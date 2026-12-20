@@ -929,3 +929,110 @@ select option:disabled {
     overflow: visible;
   }
 }
+
+/* v2.1 Day 19: searchable algorithm picker in the dock. */
+.algo-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.algo-picker input[role='combobox'] {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 6px 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.algo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.algo-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+.algo-option:last-child {
+  border-bottom: none;
+}
+.algo-option:hover {
+  background: var(--panel);
+}
+.algo-option--active {
+  background: var(--node-fill);
+}
+.algo-option--disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.algo-option--disabled:hover {
+  background: none;
+}
+.algo-option-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.algo-option-name {
+  font-weight: 600;
+}
+.algo-option-family {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.algo-option-summary,
+.algo-option-meta,
+.algo-option-reason {
+  font-size: 13px;
+}
+.algo-option-meta {
+  color: var(--muted);
+}
+.algo-option-reason {
+  align-self: flex-start;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+.algo-empty {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.algo-details {
+  padding: 6px 12px;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+}
+.algo-details p {
+  margin: 2px 0;
+}
+.algo-details-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.algo-clear {
+  margin-left: auto;
+}
+.algo-details .hint {
+  margin: 2px 0 0;
+}

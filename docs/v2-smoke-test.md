@@ -10,10 +10,19 @@ named; about 8-12 nodes is enough unless a line says otherwise. Use the Start
 and Goal selectors when an algorithm needs them.
 
 ## 1. The picker
-- [ ] The algorithm dropdown has 13 groups, in this order: traversal, shortest
-      path, all-pairs, spanning tree, ordering, connectivity, Network Flow,
-      Bipartite Matching, Eulerian Trails, Graph Coloring, Ranking, Community
-      Detection, Tours (TSP). Together they hold 28 algorithms.
+- [ ] Clicking the algorithm box opens a list of all 28 algorithms, grouped in this order of
+      families: Traversal, Shortest Path, All-Pairs Shortest Path, Minimum Spanning Tree,
+      Ordering, Connectivity, Network Flow, Bipartite Matching, Eulerian Trails, Graph
+      Coloring, Ranking, Community Detection, Tours (TSP). Each row shows its family, a
+      one-line description, what graph it needs and its time complexity.
+- [ ] Typing narrows the list (try dinic, "shortest path", flow, bipartite): every word must
+      match, the best match is first and highlighted, and a search with no match says so.
+- [ ] Up and Down skip greyed-out rows, Enter chooses the highlighted row and Escape closes
+      the list. In the box, Space types a space and Left/Right move the caret; neither
+      plays nor steps.
+- [ ] After choosing, the box loses focus, a details card shows the description, a "Needs:"
+      line and the time and space complexity, and Space plays the run. Clear empties the
+      choice.
 - [ ] An algorithm that cannot run on the current graph is greyed out with the
       reason beside it (for example Hopcroft-Karp on a triangle says it
       requires a bipartite graph).

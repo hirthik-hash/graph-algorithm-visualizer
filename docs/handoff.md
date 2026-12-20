@@ -60,6 +60,14 @@ works in Windows PowerShell 5.1.
 - A safety check that refuses to continue is not a failure: read its message, then fix the check or the
   file (on Day 18 the PlaybackControls check stopped on a mention in a comment, so it was narrowed to
   real imports).
+- Do not filter colored console output: a Select-String for the word Tests printed nothing,
+  so a mutation check looked silent. Run vitest with --reporter=json --outputFile and read
+  numFailedTests, numPassedTests and the failed titles from the file.
+- A throw in a pasted multi-line block does not stop the lines after it. Wrap a guarded
+  script in & { ... } so a failed check really stops it.
+- A test can pass against the broken code by coincidence (Day 19: a wrap-around check on a
+  list where the numbers happened to line up). Mutation checking finds it; fix it with
+  inputs where a broken version must give a different answer.
 
 ## Architecture
 
@@ -74,7 +82,8 @@ nodes).
 - A new category touches AlgorithmCategory in src/engine/algorithm.ts and
   CATEGORY_ORDER / CATEGORY_LABEL in src/ui/pickerLabels.ts.
 - A new algorithm: its file and test, src/algorithms/registry.ts and
-  registry.test.ts, a row in BIG_O in src/engine/compare.ts, a scale-warning rule
+  registry.test.ts, an entry in ALGORITHM_INFO (src/ui/algorithmInfo.ts; a test fails
+  without it), a row in BIG_O in src/engine/compare.ts, a scale-warning rule
   in src/engine/scaleWarnings.ts if its cost explodes (keyed by algorithm id),
   and the docs. src/algorithms/scaleStress.test.ts runs every registered
   algorithm on generated graphs at 80 nodes, so a new one must stay fast and
@@ -89,13 +98,23 @@ nodes).
 
 src/App.tsx is the workspace shell: the canvas and the algorithm dock on the left (sticky), tabs on the
 right (Graph, Explain, Compare, Analyze, Learn, Tools) through src/ui/WorkspaceTabs.tsx,
-with the old panels unchanged inside. src/ui/AlgorithmDock.tsx holds the picker (labels in
-src/ui/pickerLabels.ts), the notices and scale warnings, the play and step buttons, the speed and
+with the old panels unchanged inside. src/ui/AlgorithmDock.tsx hosts the picker (below), holds the
+notices and scale warnings, the play and step buttons, the speed and
 the scrubber; src/ui/ExplainPanel.tsx shows the step explanation and the event log; the
 keyboard shortcuts live in src/ui/usePlaybackShortcuts.ts. src/ui/CollapsibleSection.tsx is unused (its CSS classes
 are reused by the tab panels). Zustand stores: src/ui/graphStore.ts (the graph
 and its undo history) and src/ui/playbackStore.ts (the run).
 docs/v2-smoke-test.md is the browser checklist to re-run after UI changes.
+
+The picker (v2.1 Day 19) is src/ui/AlgorithmPicker.tsx (the text box and the details card)
+with src/ui/AlgorithmPickerList.tsx (the result list). Its logic is pure and tested:
+src/ui/algorithmInfo.ts (a one-sentence summary and an optional short note per algorithm id;
+the "needs" text is generated from each algorithm declared requirements by describeNeeds,
+never written by hand; complexity comes from BIG_O and a missing row shows "not listed"),
+src/ui/algorithmSearch.ts (every word must match; name or id ranks above family above text),
+src/ui/pickerNavigation.ts (arrow keys skip rows that cannot run; Enter, Escape) and
+src/ui/pickerRows.ts (the rows, grouped by CATEGORY_ORDER). Rows are built only while the
+list is open.
 
 ## Starting a new chat
 

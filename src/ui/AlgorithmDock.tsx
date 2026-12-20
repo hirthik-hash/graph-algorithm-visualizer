@@ -1,18 +1,19 @@
 ﻿/**
  * The algorithm dock (v2.1 Day 18): everything for choosing and driving a run in
  * one place under the canvas, so it stays in view with the graph. The algorithm
- * picker, the start and goal selectors (called source and sink for the flow
- * algorithms), the notices that belong with them (why an algorithm cannot run,
- * size warnings, a run cleared by a graph edit), the play and step buttons, the
- * speed and the scrubber. The step explanation and the event log live in the
- * Explain tab. The keyboard shortcuts are registered here, so they work from
- * every tab.
+ * picker (a searchable list with a description, what each algorithm needs and its
+ * complexity, since Day 19), the start and goal selectors (called source and sink
+ * for the flow algorithms), the notices that belong with them (why an algorithm
+ * cannot run, size warnings, a run cleared by a graph edit), the play and step
+ * buttons, the speed and the scrubber. The step explanation and the event log live
+ * in the Explain tab. The keyboard shortcuts are registered here, so they work
+ * from every tab.
  */
-import { ALGORITHM_REGISTRY } from '../algorithms/registry'
 import { algorithmProblems } from '../engine/compare'
 import { algorithmScaleWarning } from '../engine/scaleWarnings'
+import AlgorithmPicker from './AlgorithmPicker'
 import { useGraphStore } from './graphStore'
-import { CATEGORY_LABEL, CATEGORY_ORDER, endpointLabels, pickerOptionLabel } from './pickerLabels'
+import { endpointLabels } from './pickerLabels'
 import { usePlaybackShortcuts } from './usePlaybackShortcuts'
 import { usePlaybackStore } from './playbackStore'
 
@@ -54,31 +55,13 @@ export default function AlgorithmDock() {
 
   return (
     <section className="panel playback dock" aria-label="Algorithm controls">
-      <div className="row">
-        <select
-          aria-label="Algorithm"
-          value={algorithm?.id ?? ''}
-          onChange={(e) => selectAlgorithm(ALGORITHM_REGISTRY.find((a) => a.id === e.target.value) ?? null)}
-        >
-          <option value="">Choose an algorithm&hellip;</option>
-          {CATEGORY_ORDER.map((category) => {
-            const inCategory = ALGORITHM_REGISTRY.filter((a) => a.category === category)
-            if (inCategory.length === 0) return null
-            return (
-              <optgroup key={category} label={CATEGORY_LABEL[category]}>
-                {inCategory.map((a) => {
-                  const unmet = algorithmProblems(graph, a)
-                  return (
-                    <option key={a.id} value={a.id} disabled={unmet.length > 0}>
-                      {pickerOptionLabel(a.name, unmet)}
-                    </option>
-                  )
-                })}
-              </optgroup>
-            )
-          })}
-        </select>
+      <AlgorithmPicker
+        selected={algorithm}
+        problemsFor={(a) => algorithmProblems(graph, a)}
+        onChoose={selectAlgorithm}
+      />
 
+      <div className="row">
         <select
           aria-label={`${labels.start} node`}
           value={startValue}

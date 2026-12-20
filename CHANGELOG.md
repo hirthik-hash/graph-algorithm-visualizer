@@ -26,6 +26,20 @@ All notable changes to this project. Format loosely follows
   move between tabs (a Day 17 bug). The picker's group order and labels are tested
   code, and a test fails if an algorithm's category has no group.
   6 new tests (669 total).
+- **v2.1 Day 19 - Searchable algorithm picker.** The algorithm dropdown is now a
+  search box with a list under it: type a name, a topic or a kind of graph and the
+  best matches come first (every word must match; case and punctuation are
+  ignored, so "bellman ford" finds Bellman-Ford). With the box empty the list is
+  grouped like the old dropdown. Each row shows the algorithm family, a one-line
+  description, what graph it needs and its time complexity, and an algorithm that
+  cannot run on the current graph is greyed out with the reason. Up and Down skip
+  the greyed-out rows, Enter chooses and Escape closes; the chosen algorithm keeps
+  its description, needs and complexity under the box, with a Clear button. The
+  "needs" text is generated from each algorithm declared requirements, so it cannot
+  disagree with what the picker enforces, and a test fails if a registered
+  algorithm has no info entry. Count Reachable has no complexity row yet and shows
+  "not listed".
+  51 new tests (720 total).
 
 ## [2.0.0] - 2026-12-08
 
