@@ -40,6 +40,7 @@ export interface ComparisonRow {
 export const BIG_O: Record<string, { time: string; space: string }> = {
   bfs: { time: 'O(V + E)', space: 'O(V)' },
   dfs: { time: 'O(V + E)', space: 'O(V)' },
+  'count-reachable': { time: 'O(V + E)', space: 'O(V)' },
   dijkstra: { time: 'O((V + E) log V)', space: 'O(V)' },
   'bellman-ford': { time: 'O(V · E)', space: 'O(V)' },
   astar: { time: 'O(E log V) worst case', space: 'O(V)' },

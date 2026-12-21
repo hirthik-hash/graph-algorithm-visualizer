@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { ALGORITHM_REGISTRY, getAlgorithmById } from '../algorithms/registry'
 import type { Algorithm } from '../engine/algorithm'
 import { BIG_O } from '../engine/compare'
@@ -126,8 +126,8 @@ describe('complexity and the assembled view', () => {
   })
 
   it('lists exactly the registered algorithms that have no BIG_O row', () => {
-    // count-reachable is the known gap. When a row is added for it, empty this list.
-    const knownMissing = ['count-reachable']
+    // Every registered algorithm has a row now. An algorithm added without one has to be listed here on purpose.
+    const knownMissing: string[] = []
     const missing = ALGORITHM_REGISTRY.filter((a) => BIG_O[a.id] === undefined).map((a) => a.id)
     expect(missing).toEqual(knownMissing)
   })
@@ -147,10 +147,11 @@ describe('complexity and the assembled view', () => {
   })
 
   it('shows "not listed" for an algorithm with no BIG_O row, and keeps the rest', () => {
-    const v = describeAlgorithm(registered('count-reachable'))
+    // Every registered algorithm has a row now, so use an id that has none.
+    const v = describeAlgorithm({ ...registered('bfs'), id: 'no-such-algorithm' })
     expect(v.time).toBe(NOT_LISTED)
     expect(v.space).toBe(NOT_LISTED)
     expect(v.needs).toBe('Any graph; a start node.')
-    expect(v.summary).not.toBe('')
+    expect(v.summary).toBe('')
   })
 })

@@ -72,6 +72,10 @@ works in Windows PowerShell 5.1.
   before rendering. Give the component its data as props and test that; keep the store wiring in a tiny wrapper.
 - In generator tests assert only what holds by construction for ANY seed: a probabilistic assertion passes or
   fails depending on the random-number sequence, which differs between machines and test setups.
+- A file made with a here-string has LF line endings inside and one CRLF at the end, so a check for CRLF on
+  the whole file says CRLF and a multi-line anchor built with it misses (it stopped the Count Reachable edit).
+  Match multi-line anchors with a pattern that accepts both, and take the newline for an insertion from the
+  line it follows.
 
 ## Architecture
 

@@ -36,10 +36,8 @@ day ends in a tested, building, committed state.
 - Next: v2.1 Day 21, the empty-state prompt on the canvas (Generate / Example / Draw; Generate
   uses the Day 20 graphs), then curated example graphs (the rest of step 4 of the V2.1 plan at
   the end).
-- Open: count-reachable has no BIG_O row (the picker shows "not listed"); send
-  src/algorithms/countReachable.ts, add the row, then empty knownMissing in
-  src/ui/algorithmInfo.test.ts. Also open: tags v1.0.0 and v1.1.0 on GitHub (not
-  checked), the full docs/v2-smoke-test.md run, and deleting the unused
+- Open: tags v1.0.0 and v1.1.0 on GitHub (not checked), the full docs/v2-smoke-test.md run,
+  the browser checks of the Day 19 picker and the Day 20 generator, and deleting the unused
   src/ui/CollapsibleSection.tsx.
 
 ## Stages

@@ -54,6 +54,10 @@ All notable changes to this project. Format loosely follows
   requirements the algorithm declares, or if a real run on it ends without an answer.
   The generator form is split from its store wiring so it can be tested.
   27 new tests (747 total).
+- **Count Reachable Nodes complexity.** The comparison table and the picker now show
+  O(V + E) time and O(V) space for Count Reachable Nodes (the same breadth-first walk
+  as BFS), so every registered algorithm has a complexity row; the picker shows "not
+  listed" only for an id with no row. No tests added (747 total).
 
 ## [2.0.0] - 2026-12-08
 
