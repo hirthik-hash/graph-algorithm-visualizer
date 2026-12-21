@@ -23,6 +23,15 @@ and Goal selectors when an algorithm needs them.
 - [ ] After choosing, the box loses focus, a details card shows the description, a "Needs:"
       line and the time and space complexity, and Space plays the run. Clear empties the
       choice.
+- [ ] Graph tab: choose Dinic in the dock. The shape list switches to "For the chosen algorithm", the
+      Directed and Weighted boxes disappear, and a hint says it uses 3 to 12 nodes. Generate builds a
+      directed flow network from A, and Play ends in a max-flow result. Ctrl+Z restores the old graph.
+- [ ] The same for Bellman-Ford (some negative weights), Hierholzer, Hopcroft-Karp, Tarjan, Held-Karp and
+      Louvain: every Play ends with an answer, never a "Finished: ..." line.
+- [ ] Picking Dense by hand keeps Dense while an algorithm is chosen, and the two boxes return. With
+      Held-Karp chosen, 40 in Nodes still gives 8 nodes.
+- [ ] The "Generate a graph for this algorithm" button in the details card builds the same kind of graph,
+      replaces the graph in one undoable step, and clears the old run.
 - [ ] An algorithm that cannot run on the current graph is greyed out with the
       reason beside it (for example Hopcroft-Karp on a triangle says it
       requires a bipartite graph).

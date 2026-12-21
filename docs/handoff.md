@@ -68,6 +68,10 @@ works in Windows PowerShell 5.1.
 - A test can pass against the broken code by coincidence (Day 19: a wrap-around check on a
   list where the numbers happened to line up). Mutation checking finds it; fix it with
   inputs where a broken version must give a different answer.
+- A component rendered with renderToStaticMarkup shows a zustand store initial state, not the state you set
+  before rendering. Give the component its data as props and test that; keep the store wiring in a tiny wrapper.
+- In generator tests assert only what holds by construction for ANY seed: a probabilistic assertion passes or
+  fails depending on the random-number sequence, which differs between machines and test setups.
 
 ## Architecture
 
@@ -83,7 +87,8 @@ nodes).
   CATEGORY_ORDER / CATEGORY_LABEL in src/ui/pickerLabels.ts.
 - A new algorithm: its file and test, src/algorithms/registry.ts and
   registry.test.ts, an entry in ALGORITHM_INFO (src/ui/algorithmInfo.ts; a test fails
-  without it), a row in BIG_O in src/engine/compare.ts, a scale-warning rule
+  without it), a graph recipe in RECIPE_BY_ALGORITHM (src/engine/algorithmGraphs.ts; a test fails without
+  it), a row in BIG_O in src/engine/compare.ts, a scale-warning rule
   in src/engine/scaleWarnings.ts if its cost explodes (keyed by algorithm id),
   and the docs. src/algorithms/scaleStress.test.ts runs every registered
   algorithm on generated graphs at 80 nodes, so a new one must stay fast and
@@ -115,6 +120,13 @@ src/ui/algorithmSearch.ts (every word must match; name or id ranks above family 
 src/ui/pickerNavigation.ts (arrow keys skip rows that cannot run; Enter, Escape) and
 src/ui/pickerRows.ts (the rows, grouped by CATEGORY_ORDER). Rows are built only while the
 list is open.
+
+Graphs for the chosen algorithm (v2.1 Day 20): src/engine/algorithmGraphs.ts maps every algorithm id to one
+of 14 recipes (RECIPE_BY_ALGORITHM) and builds a graph that gives that algorithm something to show; every
+guarantee holds by construction for any seed, and its test checks each one with independent reference code.
+The generator form (src/ui/GeneratorForm.tsx, with the pure choices in src/ui/generatorChoice.ts) offers it as
+the first shape, the default while such an algorithm is chosen; src/ui/GeneratorPanel.tsx only connects the
+form to the stores. The picker details card has a button that does the same (AlgorithmDock passes onGenerate).
 
 ## Starting a new chat
 

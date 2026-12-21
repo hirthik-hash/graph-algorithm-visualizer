@@ -40,6 +40,20 @@ All notable changes to this project. Format loosely follows
   algorithm has no info entry. Count Reachable has no complexity row yet and shows
   "not listed".
   51 new tests (720 total).
+- **v2.1 Day 20 - Graphs for the chosen algorithm.** The graph generator can now build a
+  graph that suits the algorithm chosen in the dock: a flow network whose source reaches
+  the sink, a graph with an Euler circuit, a directed graph with several strongly
+  connected components, a graph with negative edges but no negative cycle, a bipartite
+  graph for matching, a small complete graph for Held-Karp, and so on (14 recipes for the
+  28 algorithms). "For the chosen algorithm" is the first entry of the shape list and the
+  default while an algorithm is chosen; the algorithm sets direction, weights and size,
+  and a node count outside what the recipe supports (for example above 8 for Held-Karp)
+  is moved to the nearest limit. A "Generate a graph for this algorithm" button sits under
+  the chosen algorithm in the dock. Every guarantee holds by construction for any seed,
+  and a test fails if an algorithm has no recipe, if a generated graph does not meet the
+  requirements the algorithm declares, or if a real run on it ends without an answer.
+  The generator form is split from its store wiring so it can be tested.
+  27 new tests (747 total).
 
 ## [2.0.0] - 2026-12-08
 

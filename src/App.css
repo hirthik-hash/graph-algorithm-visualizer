@@ -1036,3 +1036,8 @@ select option:disabled {
 .algo-details .hint {
   margin: 2px 0 0;
 }
+
+/* v2.1 Day 20: generate button in the picker details. */
+.algo-details-actions {
+  margin: 6px 0 2px;
+}

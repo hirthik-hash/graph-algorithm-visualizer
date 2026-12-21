@@ -3,7 +3,8 @@
  * the dock: a text box that opens a list of algorithms (grouped when the box is
  * empty, ranked when you type), each with a one-line description, what graph it
  * needs and its complexity, and greyed out with the reason when it cannot run on
- * the current graph. The chosen algorithm's details stay under the box.
+ * the current graph. The chosen algorithm's details stay under the box, with a
+ * button to generate a graph for it when the dock provides one (Day 20).
  *
  * Click the box or press the Down arrow to browse; type to search; Up and Down
  * move over the algorithms that can run, Enter chooses, Escape closes. The rules
@@ -27,9 +28,11 @@ interface AlgorithmPickerProps {
   problemsFor: (algorithm: Algorithm) => string[]
   /** Called with the chosen algorithm, or null when the choice is cleared. */
   onChoose: (algorithm: Algorithm | null) => void
+  /** Called by the "Generate a graph for this algorithm" button; without it the button is not shown. */
+  onGenerate?: (() => void) | undefined
 }
 
-export default function AlgorithmPicker({ selected, problemsFor, onChoose }: AlgorithmPickerProps) {
+export default function AlgorithmPicker({ selected, problemsFor, onChoose, onGenerate }: AlgorithmPickerProps) {
   const [state, setState] = useState<PickerState>(CLOSED_PICKER)
   const inputRef = useRef<HTMLInputElement | null>(null)
 
@@ -104,6 +107,13 @@ export default function AlgorithmPicker({ selected, problemsFor, onChoose }: Alg
           <p className="hint">
             Time {view.time} &middot; Space {view.space}
           </p>
+          {onGenerate !== undefined && (
+            <p className="algo-details-actions">
+              <button type="button" onClick={onGenerate}>
+                Generate a graph for this algorithm
+              </button>
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -31,7 +31,11 @@ day ends in a tested, building, committed state.
 - v2.1 Day 17 DONE: workspace shell (canvas beside tabbed panels), 663 tests (64 files).
 - v2.1 Day 18 DONE: algorithm dock and the Explain tab, 669 tests (66 files).
 - v2.1 Day 19 DONE: algorithm info table and searchable picker, 720 tests (71 files).
-- Next: v2.1 Day 20, examples and the empty state (step 4 of the V2.1 plan at the end).
+- v2.1 Day 20 DONE: graphs for the chosen algorithm (14 recipes, a shape in the generator and a
+  button in the picker), 747 tests (75 files).
+- Next: v2.1 Day 21, the empty-state prompt on the canvas (Generate / Example / Draw; Generate
+  uses the Day 20 graphs), then curated example graphs (the rest of step 4 of the V2.1 plan at
+  the end).
 - Open: count-reachable has no BIG_O row (the picker shows "not listed"); send
   src/algorithms/countReachable.ts, add the row, then empty knownMissing in
   src/ui/algorithmInfo.test.ts. Also open: tags v1.0.0 and v1.1.0 on GitHub (not

@@ -2,13 +2,15 @@
  * The algorithm dock (v2.1 Day 18): everything for choosing and driving a run in
  * one place under the canvas, so it stays in view with the graph. The algorithm
  * picker (a searchable list with a description, what each algorithm needs and its
- * complexity, since Day 19), the start and goal selectors (called source and sink
+ * complexity, since Day 19, and a button that generates a graph for the chosen
+ * algorithm, since Day 20), the start and goal selectors (called source and sink
  * for the flow algorithms), the notices that belong with them (why an algorithm
  * cannot run, size warnings, a run cleared by a graph edit), the play and step
  * buttons, the speed and the scrubber. The step explanation and the event log live
  * in the Explain tab. The keyboard shortcuts are registered here, so they work
  * from every tab.
  */
+import { generateGraphFor, recipeFor } from '../engine/algorithmGraphs'
 import { algorithmProblems } from '../engine/compare'
 import { algorithmScaleWarning } from '../engine/scaleWarnings'
 import AlgorithmPicker from './AlgorithmPicker'
@@ -21,10 +23,14 @@ import { usePlaybackStore } from './playbackStore'
 const delayToSpeed = (delayMs: number) => Math.min(10, Math.max(1, Math.round(1200 / delayMs)))
 const speedToDelay = (speed: number) => Math.round(1200 / speed)
 
+/** The size of the graph the picker's "generate a graph for this algorithm" button makes (the recipe moves it into its own limits). */
+const GENERATED_NODE_COUNT = 10
+
 export default function AlgorithmDock() {
   usePlaybackShortcuts()
 
   const graph = useGraphStore((s) => s.graph)
+  const replaceGraph = useGraphStore((s) => s.replaceGraph)
 
   const algorithm = usePlaybackStore((s) => s.algorithm)
   const startNodeId = usePlaybackStore((s) => s.startNodeId)
@@ -53,12 +59,22 @@ export default function AlgorithmDock() {
   const labels = endpointLabels(algorithm)
   const warning = problems.length === 0 && algorithm !== null ? algorithmScaleWarning(graph, algorithm) : null
 
+  // The picker shows its generate button only for an algorithm that has a graph recipe.
+  const generateForAlgorithm =
+    algorithm !== null && recipeFor(algorithm.id) !== undefined
+      ? () =>
+          replaceGraph(
+            generateGraphFor(algorithm, { nodeCount: GENERATED_NODE_COUNT, seed: Math.floor(Math.random() * 2 ** 31) }),
+          )
+      : undefined
+
   return (
     <section className="panel playback dock" aria-label="Algorithm controls">
       <AlgorithmPicker
         selected={algorithm}
         problemsFor={(a) => algorithmProblems(graph, a)}
         onChoose={selectAlgorithm}
+        onGenerate={generateForAlgorithm}
       />
 
       <div className="row">
