@@ -58,6 +58,14 @@ All notable changes to this project. Format loosely follows
   O(V + E) time and O(V) space for Count Reachable Nodes (the same breadth-first walk
   as BFS), so every registered algorithm has a complexity row; the picker shows "not
   listed" only for an id with no row. No tests added (747 total).
+- **v2.1 Day 21 - Empty-canvas prompt.** While the graph has no nodes, a card over the canvas
+  offers to start one: "Generate a graph for" the chosen algorithm (the Day 20 graphs) when an
+  algorithm with a recipe is chosen, and "Generate a random graph" always, plus a hint that
+  clicking the canvas adds a node. Only the card takes clicks, so drawing a first node works
+  as before, and the card returns after Clear or Undo to an empty graph. It is shown from
+  App.tsx, so GraphCanvas.tsx is unchanged. The curated Example button comes with the
+  example graphs.
+  3 new tests (750 total).
 
 ## [2.0.0] - 2026-12-08
 

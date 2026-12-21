@@ -33,11 +33,12 @@ day ends in a tested, building, committed state.
 - v2.1 Day 19 DONE: algorithm info table and searchable picker, 720 tests (71 files).
 - v2.1 Day 20 DONE: graphs for the chosen algorithm (14 recipes, a shape in the generator and a
   button in the picker), 747 tests (75 files).
-- Next: v2.1 Day 21, the empty-state prompt on the canvas (Generate / Example / Draw; Generate
-  uses the Day 20 graphs), then curated example graphs (the rest of step 4 of the V2.1 plan at
-  the end).
+- v2.1 Day 21 DONE: empty-canvas prompt (a graph for the chosen algorithm or a random one), 750
+  tests (77 files).
+- Next: v2.1 Day 22, curated example graphs: an "Example" button on the empty-canvas prompt and
+  "Load an example for this algorithm" (the rest of step 4 of the V2.1 plan at the end).
 - Open: tags v1.0.0 and v1.1.0 on GitHub (not checked), the full docs/v2-smoke-test.md run,
-  the browser checks of the Day 19 picker and the Day 20 generator, and deleting the unused
+  the browser checks of the Day 19 picker, the Day 20 generator and the Day 21 prompt, and deleting the unused
   src/ui/CollapsibleSection.tsx.
 
 ## Stages

@@ -131,6 +131,9 @@ guarantee holds by construction for any seed, and its test checks each one with 
 The generator form (src/ui/GeneratorForm.tsx, with the pure choices in src/ui/generatorChoice.ts) offers it as
 the first shape, the default while such an algorithm is chosen; src/ui/GeneratorPanel.tsx only connects the
 form to the stores. The picker details card has a button that does the same (AlgorithmDock passes onGenerate).
+The empty-canvas prompt (v2.1 Day 21) is src/ui/EmptyCanvasView.tsx (props, tested) with src/ui/EmptyCanvasPrompt.tsx
+(the store wiring) and the pure src/ui/emptyStateChoices.ts; App.tsx shows it inside a .canvas-wrap over the canvas
+while the graph has no nodes, so GraphCanvas.tsx is untouched.
 
 ## Starting a new chat
 

@@ -32,6 +32,11 @@ and Goal selectors when an algorithm needs them.
       Held-Karp chosen, 40 in Nodes still gives 8 nodes.
 - [ ] The "Generate a graph for this algorithm" button in the details card builds the same kind of graph,
       replaces the graph in one undoable step, and clears the old run.
+- [ ] Empty graph: a "Start a graph" card sits over the canvas. With no algorithm chosen it offers
+      "Generate a random graph" and says to choose an algorithm; with Dinic chosen it also offers a graph
+      for Dinic. Clicking an empty part of the canvas still adds a node, and the card goes away with the
+      first node. Clear and Ctrl+Z back to an empty graph both bring it back. Dark mode and a narrow
+      window both look right.
 - [ ] An algorithm that cannot run on the current graph is greyed out with the
       reason beside it (for example Hopcroft-Karp on a triangle says it
       requires a bipartite graph).

@@ -1,9 +1,10 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import './App.css'
 import AlgorithmDock from './ui/AlgorithmDock'
 import AnalysisPanel from './ui/AnalysisPanel'
 import CodeSyncPanel from './ui/CodeSyncPanel'
 import ComparisonPanel from './ui/ComparisonPanel'
+import EmptyCanvasPrompt from './ui/EmptyCanvasPrompt'
 import ExplainPanel from './ui/ExplainPanel'
 import FloydWarshallView from './ui/FloydWarshallView'
 import GeneratorPanel from './ui/GeneratorPanel'
@@ -28,7 +29,8 @@ import { initialTab } from './ui/tabs'
  * import/export), Explain (what the current step means, the why, the event log),
  * Compare, Analyze, Learn and Tools. Narrow screens stack the two. The Graph tab
  * opens first on an empty graph, since that is where the generator is, and the
- * Explain tab otherwise.
+ * Explain tab otherwise. While the graph has no nodes, a prompt over the canvas
+ * (Day 21) offers to generate one; only its card takes clicks, so drawing still works.
  */
 export default function App() {
   const notice = useGraphStore((s) => s.notice)
@@ -108,7 +110,10 @@ export default function App() {
 
       <div className="workspace">
         <div className="workspace-main">
-          <GraphCanvas />
+          <div className="canvas-wrap">
+            <GraphCanvas />
+            {nodeCount === 0 && <EmptyCanvasPrompt />}
+          </div>
           <p className="hint">
             Click empty space to add a node &middot; drag a node to move it &middot; click a node, then another, to connect
             them &middot; click a node twice quickly to delete it &middot; {nodeCount} nodes, {edgeCount} edges

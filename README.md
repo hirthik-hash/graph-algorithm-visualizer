@@ -47,6 +47,7 @@ and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for the v1.0 to v2.0 milestones, 
   - Choose an algorithm and the generator can build a graph that suits it (a flow network,
     a graph with an Euler circuit, a directed graph with several strongly connected
     components, and so on) from the shape list, or with the button under the algorithm.
+    An empty canvas offers the same from a "Start a graph" card.
 - **Undo/redo** for every graph edit — node and edge add/delete/move/rename,
   weight changes, clearing the graph — with `Ctrl+Z` / `Ctrl+Y` /
   `Ctrl+Shift+Z`, a capped history, and a new edit correctly clearing the redo

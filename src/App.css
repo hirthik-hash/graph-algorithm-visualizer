@@ -1041,3 +1041,40 @@ select option:disabled {
 .algo-details-actions {
   margin: 6px 0 2px;
 }
+
+/* v2.1 Day 21: empty-canvas prompt over the canvas. */
+.canvas-wrap {
+  position: relative;
+}
+.empty-canvas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* the canvas under it still takes clicks, so drawing a first node works */
+}
+.empty-canvas-card {
+  pointer-events: auto;
+  box-sizing: border-box;
+  max-width: min(340px, 90%);
+  padding: 16px 20px;
+  text-align: center;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.empty-canvas-card h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.empty-canvas-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+.empty-canvas-card .hint {
+  margin: 6px 0 0;
+}
