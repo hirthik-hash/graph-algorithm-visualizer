@@ -1,16 +1,15 @@
-﻿/**
+/**
  * The searchable algorithm picker (v2.1 Day 19), which replaces the dropdown in
  * the dock: a text box that opens a list of algorithms (grouped when the box is
  * empty, ranked when you type), each with a one-line description, what graph it
- * needs and its complexity, and greyed out with the reason when it cannot run on
- * the current graph. The chosen algorithm's details stay under the box, with a
- * button to generate a graph for it when the dock provides one (Day 20).
+ * needs and its complexity. The chosen algorithm's details stay under the box,
+ * with a button to generate a graph for it when the dock provides one (Day 20).
  *
  * Click the box or press the Down arrow to browse; type to search; Up and Down
- * move over the algorithms that can run, Enter chooses, Escape closes. The rules
- * live in pickerNavigation.ts and the rows in pickerRows.ts (both unit-tested).
- * The focus leaves the box after a choice, so Space and the arrow keys control
- * playback again straight away.
+ * move over the algorithms, Enter chooses, Escape closes. A greyed-out algorithm
+ * cannot run on the current graph yet and says why; it can still be chosen,
+ * which is how you generate a graph for it. The focus leaves the box after a
+ * choice, so Space and the arrow keys control playback again straight away.
  */
 import { useEffect, useRef, useState } from 'react'
 import type { Algorithm } from '../engine/algorithm'
@@ -18,8 +17,11 @@ import AlgorithmPickerList from './AlgorithmPickerList'
 import { describeAlgorithm } from './algorithmInfo'
 import { CLOSED_PICKER, afterTyping, handlePickerKey } from './pickerNavigation'
 import type { PickerState } from './pickerNavigation'
-import { LIST_DOM_ID, buildPickerRows, enabledOf, optionDomId } from './pickerRows'
+import { LIST_DOM_ID, buildPickerRows, optionDomId } from './pickerRows'
 import type { PickerRow } from './pickerRows'
+
+/** Every row can be highlighted and chosen, including one that cannot run yet. */
+const everyRow = (rows: readonly PickerRow[]) => rows.map(() => true)
 
 interface AlgorithmPickerProps {
   /** The algorithm that is chosen now, or null. */
@@ -46,7 +48,7 @@ export default function AlgorithmPicker({ selected, problemsFor, onChoose, onGen
   }, [activeId])
 
   const choose = (row: PickerRow | undefined) => {
-    if (row === undefined || row.unmet.length > 0) return
+    if (row === undefined) return
     onChoose(row.algorithm)
     setState(CLOSED_PICKER)
     inputRef.current?.blur()
@@ -54,7 +56,7 @@ export default function AlgorithmPicker({ selected, problemsFor, onChoose, onGen
 
   const openList = () => {
     if (state.open) return
-    setState(afterTyping(state.query, enabledOf(buildPickerRows(state.query, problemsFor))))
+    setState(afterTyping(state.query, everyRow(buildPickerRows(state.query, problemsFor))))
   }
 
   const view = selected === null ? null : describeAlgorithm(selected)
@@ -76,11 +78,11 @@ export default function AlgorithmPicker({ selected, problemsFor, onChoose, onGen
         value={state.query}
         onChange={(event) => {
           const query = event.target.value
-          setState(afterTyping(query, enabledOf(buildPickerRows(query, problemsFor))))
+          setState(afterTyping(query, everyRow(buildPickerRows(query, problemsFor))))
         }}
         onKeyDown={(event) => {
           const current = buildPickerRows(state.query, problemsFor)
-          const outcome = handlePickerKey(state, event.key, enabledOf(current))
+          const outcome = handlePickerKey(state, event.key, everyRow(current))
           if (!outcome.handled) return
           event.preventDefault()
           event.stopPropagation() // these keys belong to the picker; the window-level playback shortcuts must not react too

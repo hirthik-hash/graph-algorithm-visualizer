@@ -121,7 +121,7 @@ src/ui/algorithmInfo.ts (a one-sentence summary and an optional short note per a
 the "needs" text is generated from each algorithm declared requirements by describeNeeds,
 never written by hand; complexity comes from BIG_O and a missing row shows "not listed"),
 src/ui/algorithmSearch.ts (every word must match; name or id ranks above family above text),
-src/ui/pickerNavigation.ts (arrow keys skip rows that cannot run; Enter, Escape) and
+src/ui/pickerNavigation.ts (arrow keys, Enter, Escape; the picker lets every row be chosen, greyed ones too) and
 src/ui/pickerRows.ts (the rows, grouped by CATEGORY_ORDER). Rows are built only while the
 list is open.
 
@@ -132,7 +132,7 @@ The generator form (src/ui/GeneratorForm.tsx, with the pure choices in src/ui/ge
 the first shape, the default while such an algorithm is chosen; src/ui/GeneratorPanel.tsx only connects the
 form to the stores. The picker details card has a button that does the same (AlgorithmDock passes onGenerate).
 The empty-canvas prompt (v2.1 Day 21) is src/ui/EmptyCanvasView.tsx (props, tested) with src/ui/EmptyCanvasPrompt.tsx
-(the store wiring) and the pure src/ui/emptyStateChoices.ts; App.tsx shows it inside a .canvas-wrap over the canvas
+(the store wiring) and the pure src/ui/emptyStateChoices.ts; App.tsx shows it inside a .canvas-wrap under the canvas
 while the graph has no nodes, so GraphCanvas.tsx is untouched.
 
 ## Starting a new chat

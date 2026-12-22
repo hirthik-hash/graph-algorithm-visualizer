@@ -975,10 +975,6 @@ select option:disabled {
 }
 .algo-option--disabled {
   color: var(--muted);
-  cursor: not-allowed;
-}
-.algo-option--disabled:hover {
-  background: none;
 }
 .algo-option-head {
   display: flex;
@@ -1047,15 +1043,11 @@ select option:disabled {
   position: relative;
 }
 .empty-canvas {
-  position: absolute;
-  inset: 0;
   display: flex;
-  align-items: center;
   justify-content: center;
-  pointer-events: none; /* the canvas under it still takes clicks, so drawing a first node works */
+  margin-top: 8px; /* under the canvas, never over it, so it cannot block clicks */
 }
 .empty-canvas-card {
-  pointer-events: auto;
   box-sizing: border-box;
   max-width: min(340px, 90%);
   padding: 16px 20px;

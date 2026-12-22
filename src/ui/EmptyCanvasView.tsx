@@ -1,9 +1,8 @@
-﻿/**
- * The prompt over an empty canvas (v2.1 Day 21): a way to start without drawing.
+/**
+ * The prompt for an empty canvas (v2.1 Day 21): a way to start without drawing.
  * It takes the chosen algorithm and the action as props, like GeneratorForm, so it
  * can be rendered and tested without a store; EmptyCanvasPrompt.tsx connects it.
- * The prompt covers only its own card: the rest of the canvas still takes clicks,
- * so drawing a first node works as before.
+ * It sits under the canvas, so it never blocks the click that draws a first node.
  */
 import type { Algorithm } from '../engine/algorithm'
 import type { Graph } from '../model/graph'

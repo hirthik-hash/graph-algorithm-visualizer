@@ -1,6 +1,6 @@
-﻿/**
+/**
  * The empty-canvas prompt (v2.1 Day 21): connects EmptyCanvasView to the stores.
- * App.tsx shows it over the canvas while the graph has no nodes.
+ * App.tsx shows it under the canvas while the graph has no nodes.
  */
 import EmptyCanvasView from './EmptyCanvasView'
 import { useGraphStore } from './graphStore'

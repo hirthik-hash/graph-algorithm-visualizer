@@ -17,7 +17,7 @@ and Goal selectors when an algorithm needs them.
       one-line description, what graph it needs and its time complexity.
 - [ ] Typing narrows the list (try dinic, "shortest path", flow, bipartite): every word must
       match, the best match is first and highlighted, and a search with no match says so.
-- [ ] Up and Down skip greyed-out rows, Enter chooses the highlighted row and Escape closes
+- [ ] Up and Down move over all rows (greyed-out ones can be chosen too), Enter chooses and Escape closes
       the list. In the box, Space types a space and Left/Right move the caret; neither
       plays nor steps.
 - [ ] After choosing, the box loses focus, a details card shows the description, a "Needs:"
@@ -32,7 +32,7 @@ and Goal selectors when an algorithm needs them.
       Held-Karp chosen, 40 in Nodes still gives 8 nodes.
 - [ ] The "Generate a graph for this algorithm" button in the details card builds the same kind of graph,
       replaces the graph in one undoable step, and clears the old run.
-- [ ] Empty graph: a "Start a graph" card sits over the canvas. With no algorithm chosen it offers
+- [ ] Empty graph: a "Start a graph" card sits under the canvas. With no algorithm chosen it offers
       "Generate a random graph" and says to choose an algorithm; with Dinic chosen it also offers a graph
       for Dinic. Clicking an empty part of the canvas still adds a node, and the card goes away with the
       first node. Clear and Ctrl+Z back to an empty graph both bring it back. Dark mode and a narrow

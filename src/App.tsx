@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 import AlgorithmDock from './ui/AlgorithmDock'
 import AnalysisPanel from './ui/AnalysisPanel'
@@ -29,8 +29,8 @@ import { initialTab } from './ui/tabs'
  * import/export), Explain (what the current step means, the why, the event log),
  * Compare, Analyze, Learn and Tools. Narrow screens stack the two. The Graph tab
  * opens first on an empty graph, since that is where the generator is, and the
- * Explain tab otherwise. While the graph has no nodes, a prompt over the canvas
- * (Day 21) offers to generate one; only its card takes clicks, so drawing still works.
+ * Explain tab otherwise. While the graph has no nodes, a prompt under the canvas
+ * (Day 21) offers to generate one.
  */
 export default function App() {
   const notice = useGraphStore((s) => s.notice)

@@ -40,6 +40,7 @@ day ends in a tested, building, committed state.
 - Open: tags v1.0.0 and v1.1.0 on GitHub (not checked), the full docs/v2-smoke-test.md run,
   the browser checks of the Day 19 picker, the Day 20 generator and the Day 21 prompt, and deleting the unused
   src/ui/CollapsibleSection.tsx.
+- Open (layout, to do last): the Nodes label and box in the generator panel wrap onto two lines.
 
 ## Stages
 

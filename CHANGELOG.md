@@ -66,6 +66,10 @@ All notable changes to this project. Format loosely follows
   App.tsx, so GraphCanvas.tsx is unchanged. The curated Example button comes with the
   example graphs.
   3 new tests (750 total).
+- **Fixes after the first browser check.** The "Start a graph" card sits under the canvas, so it
+  no longer blocks the click that adds a first node. An algorithm that cannot run on the current
+  graph is still greyed out with its reason but can be chosen, so a graph can be generated for it.
+  The generator starts at 6 nodes. No tests added (750 total).
 
 ## [2.0.0] - 2026-12-08
 

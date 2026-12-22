@@ -1,4 +1,4 @@
-﻿import { createElement } from 'react'
+import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { getAlgorithmById } from '../algorithms/registry'
@@ -43,12 +43,13 @@ describe('AlgorithmPickerList', () => {
     })
   })
 
-  it('greys out a row that cannot run and says why, and leaves the other rows unmarked', () => {
+  it('dims a row that cannot run and says why, but leaves it choosable', () => {
     const rows = buildPickerRows('flow', (a) => (a.id === 'edmonds-karp' ? ['Requires a directed graph.'] : []))
     const html = renderList(rows, 0)
-    expect(openTag(html, 'li', 'algorithm-option-edmonds-karp')).toContain('aria-disabled="true"')
+    expect(openTag(html, 'li', 'algorithm-option-edmonds-karp')).toContain('algo-option--disabled')
     expect(html).toContain('Cannot run on this graph: Requires a directed graph.')
-    expect((html.match(/aria-disabled/g) ?? []).length).toBe(1)
+    expect(html).not.toContain('aria-disabled')
+    expect((html.match(/algo-option--disabled/g) ?? []).length).toBe(1)
     expect((html.match(/Cannot run on this graph/g) ?? []).length).toBe(1)
   })
 

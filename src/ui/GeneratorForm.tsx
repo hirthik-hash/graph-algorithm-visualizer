@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The generator form (Day 12; "for the chosen algorithm" added Day 20). Purely a
  * front end over model/generator.ts and engine/algorithmGraphs.ts: it builds the
  * options from the controls and hands the result to onGenerate. The chosen
@@ -28,7 +28,7 @@ const SHAPE_LABEL: Record<GraphShape, string> = {
   tree: 'Tree',
 }
 
-const DEFAULT_NODE_COUNT = 12
+const DEFAULT_NODE_COUNT = 6
 
 /** Clamps to a valid node count; a blank or non-numeric field falls back to the default rather than 1, so blurring a cleared field doesn't silently snap to the smallest possible graph. */
 function clampNodeCount(raw: string): number {

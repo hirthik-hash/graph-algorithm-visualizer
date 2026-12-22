@@ -1,8 +1,8 @@
-﻿/**
+/**
  * The result list of the searchable algorithm picker (v2.1 Day 19), without any
  * state of its own: the rows, which one is highlighted, and what to do when one
  * is clicked all come in as props. A row that cannot run on the current graph is
- * greyed out and says why; clicking it does nothing.
+ * greyed out and says why; it can still be chosen (to generate a graph for it).
  */
 import { LIST_DOM_ID, optionDomId } from './pickerRows'
 import type { PickerRow } from './pickerRows'
@@ -41,7 +41,6 @@ export default function AlgorithmPickerList({ rows, highlighted, onChoose }: Alg
             id={optionDomId(row.view.id)}
             role="option"
             aria-selected={index === highlighted}
-            aria-disabled={disabled ? true : undefined}
             className={classes}
             onClick={() => onChoose(row)}
           >
