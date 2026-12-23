@@ -134,6 +134,7 @@ form to the stores. The picker details card has a button that does the same (Alg
 The empty-canvas prompt (v2.1 Day 21) is src/ui/EmptyCanvasView.tsx (props, tested) with src/ui/EmptyCanvasPrompt.tsx
 (the store wiring) and the pure src/ui/emptyStateChoices.ts; App.tsx shows it inside a .canvas-wrap under the canvas
 while the graph has no nodes, so GraphCanvas.tsx is untouched.
+Hand-built examples (Day 22): src/engine/exampleGraphs.ts, one per graph recipe; change a graph and its test values together.
 
 ## Starting a new chat
 

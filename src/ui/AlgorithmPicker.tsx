@@ -32,9 +32,11 @@ interface AlgorithmPickerProps {
   onChoose: (algorithm: Algorithm | null) => void
   /** Called by the "Generate a graph for this algorithm" button; without it the button is not shown. */
   onGenerate?: (() => void) | undefined
+  /** The hand-built example for the chosen algorithm; without it no example button is shown. */
+  example?: { title: string; teaches: string; load: () => void } | undefined
 }
 
-export default function AlgorithmPicker({ selected, problemsFor, onChoose, onGenerate }: AlgorithmPickerProps) {
+export default function AlgorithmPicker({ selected, problemsFor, onChoose, onGenerate, example }: AlgorithmPickerProps) {
   const [state, setState] = useState<PickerState>(CLOSED_PICKER)
   const inputRef = useRef<HTMLInputElement | null>(null)
 
@@ -114,6 +116,14 @@ export default function AlgorithmPicker({ selected, problemsFor, onChoose, onGen
               <button type="button" onClick={onGenerate}>
                 Generate a graph for this algorithm
               </button>
+            </p>
+          )}
+          {example !== undefined && (
+            <p className="algo-details-actions">
+              <button type="button" onClick={example.load}>
+                Load an example
+              </button>
+              <span className="hint">{`${example.title}: ${example.teaches}`}</span>
             </p>
           )}
         </div>

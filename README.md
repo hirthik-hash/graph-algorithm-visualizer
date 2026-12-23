@@ -48,6 +48,7 @@ and [`docs/roadmap-v2.md`](docs/roadmap-v2.md) for the v1.0 to v2.0 milestones, 
     a graph with an Euler circuit, a directed graph with several strongly connected
     components, and so on) from the shape list, or with the button under the algorithm.
     An empty canvas offers the same from a "Start a graph" card.
+    Each algorithm also has a hand-built example graph.
 - **Undo/redo** for every graph edit — node and edge add/delete/move/rename,
   weight changes, clearing the graph — with `Ctrl+Z` / `Ctrl+Y` /
   `Ctrl+Shift+Z`, a capped history, and a new edit correctly clearing the redo

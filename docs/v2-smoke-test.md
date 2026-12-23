@@ -37,6 +37,8 @@ and Goal selectors when an algorithm needs them.
       for Dinic. Clicking an empty part of the canvas still adds a node, and the card goes away with the
       first node. Clear and Ctrl+Z back to an empty graph both bring it back. Dark mode and a narrow
       window both look right.
+- [ ] "Load an example" (on the empty card and under the chosen algorithm) loads a tidy graph, says what
+      to watch for, runs to an answer, and Ctrl+Z restores the old graph.
 - [ ] An algorithm that cannot run on the current graph is greyed out with the
       reason beside it (for example Hopcroft-Karp on a triangle says it
       requires a bipartite graph).

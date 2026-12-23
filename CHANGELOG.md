@@ -70,6 +70,13 @@ All notable changes to this project. Format loosely follows
   no longer blocks the click that adds a first node. An algorithm that cannot run on the current
   graph is still greyed out with its reason but can be chosen, so a graph can be generated for it.
   The generator starts at 6 nodes. No tests added (750 total).
+- **v2.1 Day 22 - Hand-built example graphs.** Every algorithm has an example chosen to show what
+  it does (14 graphs, one per graph recipe): a weighted graph where the cheapest route is not the
+  shortest, the textbook flow network with maximum flow 23, a tour where nearest-neighbour loses,
+  and so on. "Load an example" is on the "Start a graph" card and under the chosen algorithm,
+  with a line on what to watch for. Flow, spanning-tree weight and tour cost are checked by
+  brute force in the tests.
+  14 new tests (764 total).
 
 ## [2.0.0] - 2026-12-08
 

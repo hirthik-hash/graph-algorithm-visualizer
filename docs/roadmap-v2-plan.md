@@ -35,8 +35,11 @@ day ends in a tested, building, committed state.
   button in the picker), 747 tests (75 files).
 - v2.1 Day 21 DONE: empty-canvas prompt (a graph for the chosen algorithm or a random one), 750
   tests (77 files).
-- Next: v2.1 Day 22, curated example graphs: an "Example" button on the empty-canvas prompt and
-  "Load an example for this algorithm" (the rest of step 4 of the V2.1 plan at the end).
+- v2.1 Day 22 DONE: hand-built example graphs and the buttons to load them, 764 tests (79 files).
+- Next: UI redesign from the review of the deployed app, one phase at a time, each checked before the
+  next, with no change to algorithm, model or engine behaviour: 1 bugs and mismatches (clipped matrix,
+  scrollbar, step counter, one default of 6 nodes, Nodes wrap); 2 first minute; 3 watching a run;
+  4 editing modes and autosave; 5 mobile; 6 polish and accessibility.
 - Open: tags v1.0.0 and v1.1.0 on GitHub (not checked), the full docs/v2-smoke-test.md run,
   the browser checks of the Day 19 picker, the Day 20 generator and the Day 21 prompt, and deleting the unused
   src/ui/CollapsibleSection.tsx.

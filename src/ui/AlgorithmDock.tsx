@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The algorithm dock (v2.1 Day 18): everything for choosing and driving a run in
  * one place under the canvas, so it stays in view with the graph. The algorithm
  * picker (a searchable list with a description, what each algorithm needs and its
@@ -12,6 +12,7 @@
  */
 import { generateGraphFor, recipeFor } from '../engine/algorithmGraphs'
 import { algorithmProblems } from '../engine/compare'
+import { exampleFor } from '../engine/exampleGraphs'
 import { algorithmScaleWarning } from '../engine/scaleWarnings'
 import AlgorithmPicker from './AlgorithmPicker'
 import { useGraphStore } from './graphStore'
@@ -68,6 +69,11 @@ export default function AlgorithmDock() {
           )
       : undefined
 
+  // The Load an example button of the picker, with the sentence on what to watch for.
+  const built = algorithm === null ? undefined : exampleFor(algorithm.id)
+  const example =
+    built === undefined ? undefined : { title: built.title, teaches: built.teaches, load: () => replaceGraph(built.graph) }
+
   return (
     <section className="panel playback dock" aria-label="Algorithm controls">
       <AlgorithmPicker
@@ -75,6 +81,7 @@ export default function AlgorithmDock() {
         problemsFor={(a) => algorithmProblems(graph, a)}
         onChoose={selectAlgorithm}
         onGenerate={generateForAlgorithm}
+        example={example}
       />
 
       <div className="row">

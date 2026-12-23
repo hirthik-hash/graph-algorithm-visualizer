@@ -6,6 +6,7 @@
  */
 import type { Algorithm } from '../engine/algorithm'
 import type { Graph } from '../model/graph'
+import { exampleFor } from '../engine/exampleGraphs'
 import { EMPTY_STATE_NODE_COUNT, emptyStateActions } from './emptyStateChoices'
 import { generateForChoice } from './generatorChoice'
 
@@ -18,6 +19,7 @@ interface EmptyCanvasViewProps {
 
 export default function EmptyCanvasView({ algorithm, onGenerate }: EmptyCanvasViewProps) {
   const actions = emptyStateActions(algorithm)
+  const example = algorithm === null ? undefined : exampleFor(algorithm.id)
   return (
     <section className="empty-canvas" aria-label="Start a graph">
       <div className="empty-canvas-card">
@@ -41,6 +43,11 @@ export default function EmptyCanvasView({ algorithm, onGenerate }: EmptyCanvasVi
               {action.label}
             </button>
           ))}
+          {example !== undefined && (
+            <button type="button" onClick={() => onGenerate(example.graph)}>
+              Load an example
+            </button>
+          )}
         </div>
         <p className="hint">Or click anywhere on the canvas to add a node, then click one node and another to connect them.</p>
         {algorithm === null && <p className="hint">Choose an algorithm first to get a graph that suits it.</p>}

@@ -1037,6 +1037,10 @@ select option:disabled {
 .algo-details-actions {
   margin: 6px 0 2px;
 }
+.algo-details-actions .hint {
+  display: block;
+  margin: 4px 0 0;
+}
 
 /* v2.1 Day 21: empty-canvas prompt over the canvas. */
 .canvas-wrap {

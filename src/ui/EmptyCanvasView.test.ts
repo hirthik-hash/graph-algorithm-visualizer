@@ -1,4 +1,4 @@
-﻿import { createElement } from 'react'
+import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { getAlgorithmById } from '../algorithms/registry'
@@ -23,7 +23,8 @@ describe('EmptyCanvasView', () => {
 
   it('with an algorithm chosen, offers a graph for it and a random graph, and drops the nudge', () => {
     const html = render('dinic')
-    expect(buttons(html)).toBe(2)
+    expect(buttons(html)).toBe(3)
+    expect(html).toContain('Load an example')
     expect(html).toContain('Generate a graph for ')
     expect(html).toContain('Generate a random graph')
     expect(html).toContain('click anywhere on the canvas')
