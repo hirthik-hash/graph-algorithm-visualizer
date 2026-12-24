@@ -39,6 +39,8 @@ and Goal selectors when an algorithm needs them.
       window both look right.
 - [ ] "Load an example" (on the empty card and under the chosen algorithm) loads a tidy graph, says what
       to watch for, runs to an answer, and Ctrl+Z restores the old graph.
+- [ ] No sideways scrollbar under the canvas, a 10-node adjacency matrix shows every column, and the
+      Nodes label sits beside its box.
 - [ ] An algorithm that cannot run on the current graph is greyed out with the
       reason beside it (for example Hopcroft-Karp on a triangle says it
       requires a bipartite graph).

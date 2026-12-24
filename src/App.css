@@ -1074,3 +1074,25 @@ select option:disabled {
 .empty-canvas-card .hint {
   margin: 6px 0 0;
 }
+
+/* UI phase 1: layout fixes. */
+.canvas {
+  box-sizing: border-box; /* the border no longer pushes the column 2px wider */
+}
+.matrix th,
+.matrix td {
+  padding: 2px 5px;
+  min-width: 1.4em;
+  font-size: 12px;
+}
+.generator .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.generator label.row {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}

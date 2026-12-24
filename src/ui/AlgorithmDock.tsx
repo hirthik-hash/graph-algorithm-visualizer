@@ -16,6 +16,7 @@ import { exampleFor } from '../engine/exampleGraphs'
 import { algorithmScaleWarning } from '../engine/scaleWarnings'
 import AlgorithmPicker from './AlgorithmPicker'
 import { useGraphStore } from './graphStore'
+import { DEFAULT_NODE_COUNT } from './generatorChoice'
 import { endpointLabels } from './pickerLabels'
 import { usePlaybackShortcuts } from './usePlaybackShortcuts'
 import { usePlaybackStore } from './playbackStore'
@@ -25,7 +26,7 @@ const delayToSpeed = (delayMs: number) => Math.min(10, Math.max(1, Math.round(12
 const speedToDelay = (speed: number) => Math.round(1200 / speed)
 
 /** The size of the graph the picker's "generate a graph for this algorithm" button makes (the recipe moves it into its own limits). */
-const GENERATED_NODE_COUNT = 10
+const GENERATED_NODE_COUNT = DEFAULT_NODE_COUNT
 
 export default function AlgorithmDock() {
   usePlaybackShortcuts()

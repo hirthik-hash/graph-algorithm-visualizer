@@ -1,15 +1,15 @@
-﻿/**
+/**
  * What the empty-canvas prompt offers (v2.1 Day 21), kept apart from React so it
  * can be unit-tested. With an algorithm chosen that has a graph recipe the first
  * button builds a graph that suits it (Day 20); otherwise, and as the second
  * button, the prompt offers a random graph.
  */
 import type { Algorithm } from '../engine/algorithm'
-import { effectiveShape } from './generatorChoice'
+import { DEFAULT_NODE_COUNT, effectiveShape } from './generatorChoice'
 import type { ShapeChoice } from './generatorChoice'
 
 /** The size of the graph these buttons make (an algorithm's recipe moves it into its own limits). */
-export const EMPTY_STATE_NODE_COUNT = 10
+export const EMPTY_STATE_NODE_COUNT = DEFAULT_NODE_COUNT
 
 export interface EmptyStateAction {
   shape: ShapeChoice

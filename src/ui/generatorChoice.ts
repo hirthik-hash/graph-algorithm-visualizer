@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The choices behind the generator panel (v2.1 Day 20), kept apart from React so
  * they can be unit-tested: which shape is in force, what the panel says about it,
  * and how a graph is built from the choice.
@@ -15,6 +15,9 @@ import type { GraphShape } from '../model/generator'
 import type { Graph } from '../model/graph'
 
 export type ShapeChoice = GraphShape | 'algorithm'
+
+/** How many nodes a new graph has, wherever it is made from: the panel, the empty canvas or the picker card. */
+export const DEFAULT_NODE_COUNT = 6
 
 /**
  * The shape in force. null means the person has not picked one: use the

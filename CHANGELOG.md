@@ -77,6 +77,10 @@ All notable changes to this project. Format loosely follows
   with a line on what to watch for. Flow, spanning-tree weight and tour cost are checked by
   brute force in the tests.
   14 new tests (764 total).
+- **UI phase 1 - layout fixes.** New graphs have 6 nodes wherever they are made. The canvas no
+  longer causes a sideways scrollbar, the adjacency matrix is more compact, and the generator
+  label and box stay together.
+  1 new test (765 total).
 
 ## [2.0.0] - 2026-12-08
 

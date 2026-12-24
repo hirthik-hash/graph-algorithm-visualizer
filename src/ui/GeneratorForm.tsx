@@ -13,7 +13,7 @@
 import { useState } from 'react'
 import { GRAPH_SHAPES, MAX_GENERATED_NODES } from '../model/generator'
 import type { GraphShape } from '../model/generator'
-import { algorithmModeHint, effectiveShape, generateForChoice } from './generatorChoice'
+import { DEFAULT_NODE_COUNT, algorithmModeHint, effectiveShape, generateForChoice } from './generatorChoice'
 import type { ShapeChoice } from './generatorChoice'
 import type { Algorithm } from '../engine/algorithm'
 import type { Graph } from '../model/graph'
@@ -28,7 +28,6 @@ const SHAPE_LABEL: Record<GraphShape, string> = {
   tree: 'Tree',
 }
 
-const DEFAULT_NODE_COUNT = 6
 
 /** Clamps to a valid node count; a blank or non-numeric field falls back to the default rather than 1, so blurring a cleared field doesn't silently snap to the smallest possible graph. */
 function clampNodeCount(raw: string): number {
