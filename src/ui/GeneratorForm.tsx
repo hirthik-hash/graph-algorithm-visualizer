@@ -54,7 +54,7 @@ export default function GeneratorForm({ algorithm, onGenerate }: GeneratorFormPr
   // stayed empty long enough to receive a fresh digit.
   const [nodeCountText, setNodeCountText] = useState(String(DEFAULT_NODE_COUNT))
   const [directed, setDirected] = useState(false)
-  const [weighted, setWeighted] = useState(false)
+  const [weighted, setWeighted] = useState(true)
 
   const algorithmId = algorithm === null ? null : algorithm.id
   const canUseAlgorithm = effectiveShape('algorithm', algorithmId) === 'algorithm'

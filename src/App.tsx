@@ -47,7 +47,10 @@ export default function App() {
         <>
           <GeneratorPanel />
           <GraphControls />
-          <ImportExportPanel />
+          <details className="advanced-panel">
+            <summary>Import and export</summary>
+            <ImportExportPanel />
+          </details>
         </>
       ),
     },
@@ -98,6 +101,7 @@ export default function App() {
   return (
     <main className="app">
       <h1>Graph Algorithm Visualizer</h1>
+      <p className="subtitle">Step through graph algorithms on your own graphs.</p>
 
       {notice && (
         <p role="alert" className="notice">

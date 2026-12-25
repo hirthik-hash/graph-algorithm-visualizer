@@ -15,9 +15,11 @@ interface EmptyCanvasViewProps {
   algorithm: Algorithm | null
   /** Receives the generated graph (the store's replaceGraph). */
   onGenerate: (graph: Graph) => void
+  /** The one-press first run; shown while no algorithm is chosen. */
+  onTryDijkstra?: (() => void) | undefined
 }
 
-export default function EmptyCanvasView({ algorithm, onGenerate }: EmptyCanvasViewProps) {
+export default function EmptyCanvasView({ algorithm, onGenerate, onTryDijkstra }: EmptyCanvasViewProps) {
   const actions = emptyStateActions(algorithm)
   const example = algorithm === null ? undefined : exampleFor(algorithm.id)
   return (
@@ -25,6 +27,11 @@ export default function EmptyCanvasView({ algorithm, onGenerate }: EmptyCanvasVi
       <div className="empty-canvas-card">
         <h2>Start a graph</h2>
         <div className="empty-canvas-actions">
+          {algorithm === null && onTryDijkstra !== undefined && (
+            <button type="button" onClick={onTryDijkstra}>
+              Try Dijkstra
+            </button>
+          )}
           {actions.map((action) => (
             <button
               key={action.shape}
@@ -34,7 +41,7 @@ export default function EmptyCanvasView({ algorithm, onGenerate }: EmptyCanvasVi
                   generateForChoice(action.shape, algorithm, {
                     nodeCount: EMPTY_STATE_NODE_COUNT,
                     directed: false,
-                    weighted: false,
+                    weighted: true,
                     seed: Math.floor(Math.random() * 2 ** 31),
                   }),
                 )

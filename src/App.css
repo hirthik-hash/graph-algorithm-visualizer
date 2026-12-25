@@ -1096,3 +1096,30 @@ select option:disabled {
   align-items: center;
   gap: 6px;
 }
+
+/* UI phase 2: the first minute. */
+.subtitle {
+  margin: -8px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (min-width: 961px) {
+  .canvas {
+    max-width: calc(48vh * 1.6); /* keeps the 800x500 shape, so clicks map as before */
+    margin: 0 auto;
+  }
+}
+.advanced summary,
+.advanced-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.advanced > * {
+  margin-top: 8px;
+}
+.advanced select,
+.advanced > button {
+  display: block;
+  width: 100%;
+}

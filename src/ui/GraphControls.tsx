@@ -89,6 +89,8 @@ export default function GraphControls() {
         Clear graph
       </button>
 
+      <details className="advanced">
+        <summary>Rename a node or edit an edge</summary>
       <h2>Rename node</h2>
       <select
         aria-label="Node to rename"
@@ -167,6 +169,7 @@ export default function GraphControls() {
       >
         Delete edge
       </button>
+      </details>
     </section>
   )
 }

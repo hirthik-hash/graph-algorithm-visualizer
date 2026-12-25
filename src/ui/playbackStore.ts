@@ -115,10 +115,12 @@ export const usePlaybackStore = create<PlaybackState>()((set, get) => ({
 
     const graph = useGraphStore.getState().graph
     // Default to the first node so "just press Play" works.
-    const startNodeId = get().startNodeId ?? graph.nodes[0]?.id ?? null
+    // A start or goal picked on an earlier graph is ignored when that node is gone.
+    const exists = (id: string | null) => (id !== null && graph.nodes.some((n) => n.id === id) ? id : null)
+    const startNodeId = exists(get().startNodeId) ?? graph.nodes[0]?.id ?? null
     // Algorithms that need a goal default to the LAST node, so "just press Play" works there too.
     const goalNodeId =
-      get().goalNodeId ?? (algorithm.requirements.goalNode ? (graph.nodes[graph.nodes.length - 1]?.id ?? null) : null)
+      exists(get().goalNodeId) ?? (algorithm.requirements.goalNode ? (graph.nodes[graph.nodes.length - 1]?.id ?? null) : null)
     const options = {
       ...(startNodeId === null ? {} : { startNodeId }),
       ...(goalNodeId === null ? {} : { goalNodeId }),

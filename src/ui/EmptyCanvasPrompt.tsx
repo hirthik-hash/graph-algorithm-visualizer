@@ -5,9 +5,10 @@
 import EmptyCanvasView from './EmptyCanvasView'
 import { useGraphStore } from './graphStore'
 import { usePlaybackStore } from './playbackStore'
+import { tryDijkstra } from './tryDijkstra'
 
 export default function EmptyCanvasPrompt() {
   const replaceGraph = useGraphStore((s) => s.replaceGraph)
   const algorithm = usePlaybackStore((s) => s.algorithm)
-  return <EmptyCanvasView algorithm={algorithm} onGenerate={replaceGraph} />
+  return <EmptyCanvasView algorithm={algorithm} onGenerate={replaceGraph} onTryDijkstra={tryDijkstra} />
 }

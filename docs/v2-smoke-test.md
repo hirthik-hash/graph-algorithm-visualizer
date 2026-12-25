@@ -41,6 +41,8 @@ and Goal selectors when an algorithm needs them.
       to watch for, runs to an answer, and Ctrl+Z restores the old graph.
 - [ ] No sideways scrollbar under the canvas, a 10-node adjacency matrix shows every column, and the
       Nodes label sits beside its box.
+- [ ] Fresh load: "Try Dijkstra" then Play runs at once, and the canvas, algorithm box and Play button are
+      visible without scrolling.
 - [ ] An algorithm that cannot run on the current graph is greyed out with the
       reason beside it (for example Hopcroft-Karp on a triangle says it
       requires a bipartite graph).

@@ -81,6 +81,11 @@ All notable changes to this project. Format loosely follows
   longer causes a sideways scrollbar, the adjacency matrix is more compact, and the generator
   label and box stay together.
   1 new test (765 total).
+- **UI phase 2 - the first minute.** Random graphs are weighted by default, the empty canvas offers
+  "Try Dijkstra", a subtitle says what the app does, rename, edit-edge and import/export start
+  collapsed, and the canvas is shorter on wide screens so the controls fit. A start or goal node
+  left over from an earlier graph no longer stops a run.
+  3 new tests (768 total).
 
 ## [2.0.0] - 2026-12-08
 
