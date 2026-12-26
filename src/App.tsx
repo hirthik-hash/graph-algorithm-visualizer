@@ -14,6 +14,7 @@ import ImportExportPanel from './ui/ImportExportPanel'
 import QuizPanel from './ui/QuizPanel'
 import RepresentationPanels from './ui/RepresentationPanels'
 import ShareLinkPanel from './ui/ShareLinkPanel'
+import StepNow from './ui/StepNow'
 import TraceExportPanel from './ui/TraceExportPanel'
 import UnionFindDemo from './ui/UnionFindDemo'
 import WorkspaceTabs from './ui/WorkspaceTabs'
@@ -118,6 +119,7 @@ export default function App() {
             <GraphCanvas />
             {nodeCount === 0 && <EmptyCanvasPrompt />}
           </div>
+          <StepNow />
           <p className="hint">
             Click empty space to add a node &middot; drag a node to move it &middot; click a node, then another, to connect
             them &middot; click a node twice quickly to delete it &middot; {nodeCount} nodes, {edgeCount} edges

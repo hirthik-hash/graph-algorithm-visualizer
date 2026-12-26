@@ -1,10 +1,12 @@
-﻿/**
+/**
  * The Explain tab (v2.1 Day 18): what the current step of the run means, in plain
- * English, with the deeper "Why" breakdown when the algorithm has one and the full
- * event log below. The controls that drive the run are in the dock under the canvas.
+ * English, with the deeper "Why" breakdown when the algorithm has one and the event
+ * log below (EventLog.tsx). The same sentence also sits under the canvas, which is
+ * the one announced to screen readers (UI phase 3).
  */
 import { explainEvent } from '../engine/explain'
 import { buildStepReasoning } from '../engine/reasoning'
+import EventLog from './EventLog'
 import { useGraphStore } from './graphStore'
 import { usePlaybackStore } from './playbackStore'
 
@@ -34,7 +36,7 @@ export default function ExplainPanel() {
     <section className="panel explain">
       <h2>Explain</h2>
 
-      <p className="step-explanation" aria-live="polite">
+      <p className="step-explanation">
         {engine.currentEvent === null ? 'Press Step or Play to begin.' : explainEvent(engine.currentEvent, labelOf)}
       </p>
 
@@ -49,17 +51,7 @@ export default function ExplainPanel() {
         </div>
       )}
 
-      <ol className="event-log" aria-label="Events">
-        {engine.events.map((event, i) => (
-          <li
-            key={i}
-            className={i === engine.position - 1 ? 'current' : i < engine.position ? 'done' : ''}
-            aria-current={i === engine.position - 1 ? 'step' : undefined}
-          >
-            {explainEvent(event, labelOf)}
-          </li>
-        ))}
-      </ol>
+      <EventLog events={engine.events} position={engine.position} labelOf={labelOf} />
     </section>
   )
 }

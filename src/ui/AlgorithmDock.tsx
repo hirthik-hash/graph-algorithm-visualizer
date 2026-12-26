@@ -18,6 +18,7 @@ import AlgorithmPicker from './AlgorithmPicker'
 import { useGraphStore } from './graphStore'
 import { DEFAULT_NODE_COUNT } from './generatorChoice'
 import { endpointLabels } from './pickerLabels'
+import { skipToKeyStep } from './keyStep'
 import { usePlaybackShortcuts } from './usePlaybackShortcuts'
 import { usePlaybackStore } from './playbackStore'
 
@@ -151,6 +152,9 @@ export default function AlgorithmDock() {
         )}
         <button onClick={stepForward} disabled={!canRun || (engine?.isAtEnd ?? false)} aria-label="Step forward">
           Step &#9654;
+        </button>
+        <button onClick={skipToKeyStep} disabled={!canRun || (engine?.isAtEnd ?? false)}>
+          Next key step
         </button>
         <button onClick={reset} disabled={!engine || engine.isAtStart}>
           Reset

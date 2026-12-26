@@ -86,6 +86,10 @@ All notable changes to this project. Format loosely follows
   collapsed, and the canvas is shorter on wide screens so the controls fit. A start or goal node
   left over from an earlier graph no longer stops a run.
   3 new tests (768 total).
+- **UI phase 3 - watching a run.** The sentence for the current step and a colour key sit under
+  the canvas, "Next key step" jumps over queue traffic to the next change in the result, and the
+  Explain log shows only the steps reached (with "Show all steps") and follows the current one.
+  5 new tests (773 total).
 
 ## [2.0.0] - 2026-12-08
 

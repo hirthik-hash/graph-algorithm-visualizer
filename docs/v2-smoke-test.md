@@ -43,6 +43,8 @@ and Goal selectors when an algorithm needs them.
       Nodes label sits beside its box.
 - [ ] Fresh load: "Try Dijkstra" then Play runs at once, and the canvas, algorithm box and Play button are
       visible without scrolling.
+- [ ] During a run the step sentence and colour key are under the canvas, "Next key step" advances to a
+      change in the result, and the Explain log stops at the current step until "Show all steps".
 - [ ] An algorithm that cannot run on the current graph is greyed out with the
       reason beside it (for example Hopcroft-Karp on a triangle says it
       requires a bipartite graph).
