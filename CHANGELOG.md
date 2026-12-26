@@ -90,6 +90,10 @@ All notable changes to this project. Format loosely follows
   the canvas, "Next key step" jumps over queue traffic to the next change in the result, and the
   Explain log shows only the steps reached (with "Show all steps") and follows the current one.
   5 new tests (773 total).
+- **UI phase 4a - share links and autosave.** A share link now opens its graph whichever tab is
+  showing (it only worked after opening Tools). The graph is saved in the browser and restored on
+  the next visit; a share link wins, and Ctrl+Z brings your own graph back.
+  3 new tests (776 total).
 
 ## [2.0.0] - 2026-12-08
 

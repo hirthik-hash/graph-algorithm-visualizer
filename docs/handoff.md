@@ -135,6 +135,8 @@ The empty-canvas prompt (v2.1 Day 21) is src/ui/EmptyCanvasView.tsx (props, test
 (the store wiring) and the pure src/ui/emptyStateChoices.ts; App.tsx shows it inside a .canvas-wrap under the canvas
 while the graph has no nodes, so GraphCanvas.tsx is untouched.
 Hand-built examples (Day 22): src/engine/exampleGraphs.ts, one per graph recipe; change a graph and its test values together.
+Startup: src/ui/startupGraph.ts (called from main.tsx) restores the saved graph, applies a share link and saves changes.
+Tab panels are built only when first opened, so nothing that must run at startup may live in one.
 
 ## Starting a new chat
 
